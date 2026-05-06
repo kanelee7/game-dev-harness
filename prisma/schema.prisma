@@ -1,0 +1,164 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [vector]
+}
+
+enum LifecycleState {
+  RAW
+  DRAFT
+  REVIEWED
+  CANONICAL
+  ARCHIVED
+  REJECTED
+}
+
+enum EpistemicState {
+  ACTIVE
+  CONTESTED
+  SUPERSEDED
+  RETRACTED
+}
+
+enum TriggerType {
+  INCIDENT_DRIVEN
+  TELEMETRY_DRIVEN
+  DESIGN_AUTHORED
+  COMMUNITY_DRIVEN
+  EXTERNAL_DRIVEN
+  PLANNED
+  UNKNOWN
+}
+
+enum RationaleConfidence {
+  HIGH
+  MEDIUM
+  LOW
+  UNKNOWN
+}
+
+model Artifact {
+  id                 String    @id @default(cuid())
+  sourceType         String
+  sourceId           String
+  sourceUrl          String?
+  artifactVersion    Int       @default(1)
+  previousArtifactId String?
+  previousArtifact   Artifact? @relation("ArtifactVersions", fields: [previousArtifactId], references: [id])
+  nextVersions       Artifact[] @relation("ArtifactVersions")
+  rawPayload         Json
+  parsedContent      Json
+  artifactType       String    @default("ticket")
+  connectorVersion   String    @default("1.0.0")
+  sourceCreatedAt    DateTime?
+  sourceModifiedAt   DateTime?
+  ingestedAt         DateTime  @default(now())
+
+  signalAssessments SignalAssessment[]
+  primaryDecisions  DecisionEvent[]   @relation("PrimaryArtifact")
+  sources           DecisionSource[]
+}
+
+model SignalAssessment {
+  id                String   @id @default(cuid())
+  artifactId        String
+  artifact          Artifact @relation(fields: [artifactId], references: [id])
+  signalScore       Float
+  detectedSignals   Json
+  signalExplanation String?
+  modelVersion      String
+  promptHash        String
+  assessedAt        DateTime @default(now())
+}
+
+model DecisionEvent {
+  id                     String               @id @default(cuid())
+  lifecycleState         LifecycleState       @default(RAW)
+  epistemicState         EpistemicState?
+  eventAt                DateTime?
+  eventAtConfidence      String?
+  firstEvidenceAt        DateTime?
+  primaryArtifactId      String?
+  primaryArtifact        Artifact?            @relation("PrimaryArtifact", fields: [primaryArtifactId], references: [id])
+  confidenceScore        Float?
+  proposedSummary        String?
+  triggerHint            String?
+  triggerType            TriggerType?
+  rationale              String?
+  rationaleConfidence    RationaleConfidence?
+  affectedSystems        Json?
+  alternativesConsidered Json?
+  extractionMetadata     Json?
+  extractionModelVersion String?
+  manuallyProposed       Boolean              @default(false)
+  confirmedBy            String?
+  confirmedAt            DateTime?
+  canonizedBy            String?
+  canonizedAt            DateTime?
+  supersededById         String?
+  supersededBy           DecisionEvent?       @relation("Supersession", fields: [supersededById], references: [id])
+  supersedes             DecisionEvent[]      @relation("Supersession")
+  supersededAt           DateTime?
+  embeddingUpdatedAt     DateTime?
+  createdAt              DateTime             @default(now())
+
+  sources          DecisionSource[]
+  outgoingEdges    LineageEdge[]        @relation("SourceEvent")
+  incomingEdges    LineageEdge[]        @relation("TargetEvent")
+  confirmations    ConfirmationAction[]
+  stateTransitions StateTransition[]
+}
+
+model DecisionSource {
+  decisionEventId  String
+  artifactId       String
+  decisionEvent    DecisionEvent @relation(fields: [decisionEventId], references: [id])
+  artifact         Artifact      @relation(fields: [artifactId], references: [id])
+  contributionType String        @default("primary")
+  confidence       Float         @default(1.0)
+
+  @@id([decisionEventId, artifactId])
+}
+
+model LineageEdge {
+  id            String        @id @default(cuid())
+  sourceEventId String
+  targetEventId String
+  sourceEvent   DecisionEvent @relation("SourceEvent", fields: [sourceEventId], references: [id])
+  targetEvent   DecisionEvent @relation("TargetEvent", fields: [targetEventId], references: [id])
+  edgeType      String
+  confidence    Float         @default(1.0)
+  confirmedBy   String?
+  createdAt     DateTime      @default(now())
+}
+
+model ConfirmationAction {
+  id              String         @id @default(cuid())
+  artifactId      String?
+  decisionEventId String?
+  decisionEvent   DecisionEvent? @relation(fields: [decisionEventId], references: [id])
+  action          String
+  actor           String
+  notes           String?
+  createdAt       DateTime       @default(now())
+}
+
+model StateTransition {
+  id              String         @id @default(cuid())
+  entityId        String
+  entityType      String
+  decisionEventId String?
+  decisionEvent   DecisionEvent? @relation(fields: [decisionEventId], references: [id])
+  field           String
+  previousValue   String?
+  newValue        String
+  actor           String?
+  reason          String?
+  createdAt       DateTime       @default(now())
+
+  @@index([entityId, field, createdAt])
+}
