@@ -3278,6 +3278,19 @@ Accept a `duplicateDismissed: true` flag in the request body to bypass this chec
 
 ### Task 12 amendment — Temporal Reconstruction
 
+**Critical: column names in raw SQL must use camelCase.** The Prisma schema for `StateTransition` uses camelCase field names without `@map` annotations. PostgreSQL column names are therefore `"entityId"`, `"entityType"`, `"newValue"`, `"previousValue"`, `"createdAt"` — not `entity_id`, `new_value`, `created_at`. All `$queryRaw` calls in temporal reconstruction SQL must quote these column names exactly. The `field` string values (`'lifecycle_state'`, `'epistemic_state'`) are data values stored in the `"field"` column — those are correct as written.
+
+Example of correct raw SQL structure:
+```sql
+SELECT DISTINCT ON ("entityId") "entityId", "newValue", "createdAt"
+FROM "StateTransition"
+WHERE "entityId" = ${eventId}
+  AND "entityType" = 'decision_event'
+  AND "field" = 'epistemic_state'
+  AND "createdAt" <= ${queryDate}
+ORDER BY "entityId", "createdAt" DESC
+```
+
 The `TemporalReconstructionResult` type must include per-result uncertainty fields:
 
 ```typescript
