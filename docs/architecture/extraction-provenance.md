@@ -11,13 +11,15 @@ Without extraction provenance, the canonical layer contains AI-generated interpr
 At deep extraction time, the extraction prompt produces not just the extracted values, but **span references** — pointers to the specific artifact content that contributed to each field.
 
 A span reference contains:
-- `artifact_id`: which artifact
-- `comment_id`: which specific comment within the thread (if applicable)
-- `start`: character offset of the relevant passage start
-- `end`: character offset end
-- `quote`: the verbatim quoted text
+- `artifact_id`: which artifact — always present
+- `comment_id`: which specific comment within the thread — the primary stable reference
+- `quote`: the verbatim quoted text — required for any span that has a comment reference
+- `start`: character offset of the relevant passage start — optional, best-effort
+- `end`: character offset end — optional, best-effort
 
-The LLM is explicitly instructed to produce these alongside the extracted values. If a span cannot be identified (the interpretation is inferred from the overall context rather than a specific passage), this is represented as a span with `comment_id: null` and `quote: null` — not as a missing span.
+**Reference hierarchy:** `comment_id + quote` is the stable reference. Character offsets (`start`/`end`) are optional secondary metadata. They are best-effort and become stale if the artifact evolves. The "show source quote" UI affordance renders the `quote` field directly — it does not reconstruct a highlight from offsets. Do not rely on offsets for any trust-critical functionality in MVP.
+
+The LLM is explicitly instructed to produce `comment_id` and `quote` as the primary outputs. Offsets are requested as optional supplementary data. If a span cannot be identified (the interpretation is inferred from the overall context rather than a specific passage), this is represented as a span with `comment_id: null` and `quote: null` — not as a missing span.
 
 Unidentifiable spans are themselves informative: they indicate that the extracted interpretation is holistic rather than directly quoted, which is a lower-confidence extraction.
 

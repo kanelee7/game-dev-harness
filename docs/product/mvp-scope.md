@@ -62,6 +62,13 @@ Commits become valuable as secondary enrichment (corroborating evidence, change 
 - AI-suggested lineage links (temporal proximity + semantic similarity) requiring human confirmation
 - Conservative entity resolution: one artifact → one candidate
 
+**Day-0 experience:**
+- Empty canonical layer is not presented as absence — it is presented as active memory formation
+- Every empty list view shows what will populate it and prompts toward the first record
+- Confirmation queue on day 0 is the primary engagement surface: candidates awaiting review, not a blank screen
+- Provenance gap responses ("no canonical record yet for this system") are surfaced as actionable, not as errors
+- The query interface on day 0 accepts queries and returns gap disclosures — a gap answer is a useful answer
+
 **Retrieval:**
 - Four query modes: lookup, semantic search, lineage traversal, temporal reconstruction
 - Temporal reconstruction using state_transitions (not current-state columns)
@@ -99,8 +106,13 @@ The MVP is successful if:
 1. A game studio team member can ask "why was [system] changed in [period]?" and receive a grounded, evidence-backed answer from canonical decision records
 2. A team member can ask "what did we believe about [system] before [incident]?" and receive a temporally accurate reconstruction
 3. The confirmation workflow runs with low enough friction that the team accumulates meaningful canonical records over 2–3 months without the review queue decaying
+
+   Measurable queue health thresholds: confirmation throughput ≥ 3 actions/week, median candidate age < 5 days, ignored candidate ratio < 30%. See adoption-playbook.md for full threshold definitions and intervention playbook.
+
 4. The provenance gap response ("no canonical record found") correctly identifies drift cases — changes with no recorded rationale
 5. Rejected candidates are stored and contribute feedback to signal detection quality
+6. Queue health is visible at a glance: candidate count, median age in queue, and trailing confirmation rate are surfaced on the main UI without navigating to a settings page
+7. The system presents a meaningful empty state on day 0 — candidate discovery in progress, provenance gaps surfaced, and a prompt to create the first manual decision record
 
 ## MVP Technology Stack (Provisional)
 

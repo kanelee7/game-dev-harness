@@ -98,6 +98,18 @@ Each direction is marked with the v1 dependency it builds on.
 
 ---
 
+## Lineage Confidence Decay
+
+**What it is:** Gradual downweighting of AI-inferred lineage edges that a human never engages with. Unconfirmed edges decay toward 0 over time, preventing the lineage graph from accumulating a growing body of unreviewed inferences that appear as confident provenance.
+
+**Why it's deferred:** The lineage graph in MVP is too sparse for decay to have observable effect. Decay on a graph with <100 edges produces no meaningful distinction between confirmed and long-unconfirmed edges — the graph simply doesn't have the density to reveal the pattern. Introducing a decay scheduler before density is reached adds operational complexity with no practical benefit.
+
+**v1 dependency:** The lineage graph must have meaningful density (>100 edges with a mix of human-confirmed and AI-inferred) before calibrating decay rates is tractable. In MVP, lineage confidence values are static after edge creation: 1.0 (human-confirmed), 0.7 (AI-inferred with supporting evidence), 0.4 (speculative).
+
+**Architecture consideration:** When decay is introduced, it requires a scheduled background job (cron or queue-based) that applies decay to eligible edges periodically. The confidence column already supports this — no schema change is needed to add decay in v2.
+
+---
+
 ## Multi-Tenant Support
 
 **What it is:** Multiple studios or teams using the same system with data isolation.

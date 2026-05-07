@@ -111,3 +111,47 @@ Everything that constitutes semantic interpretation stays raw until confirmation
 - Alternatives considered and why they were rejected
 
 Signal detection proves presence. It does not extract meaning. This boundary is the primary defense against hallucinated interpretations entering the canonical layer.
+
+---
+
+## Threshold Calibration
+
+Signal thresholds are operational configuration, not permanent constants. They require calibration as the system accumulates data about what the team actually confirms vs. rejects.
+
+### The Calibration Dataset
+
+Every `(signal_assessment, confirmation_action)` pairing is a calibration data point. The signal assessment records the score and detected signals. The confirmation action records what the human decided. Together they reveal: at what signal score range does the team confirm? At what range do they reject?
+
+This dataset is queryable via `/api/admin/signal-stats` (dev-only), which returns confirmation rate by signal score bucket (e.g., 0.50–0.60, 0.60–0.70, 0.70–0.80, 0.80+).
+
+### When to Calibrate
+
+- **First calibration:** Day 30 — after the first month of operation when there are enough signal assessments to see a distribution. Do not calibrate before day 30.
+- **Subsequent calibrations:** Monthly for the first 6 months, then quarterly once the distribution is stable.
+- **Trigger-based recalibration:** if queue health metrics cross a warning threshold (see adoption-playbook.md), calibrate immediately.
+
+### Reading the Distribution
+
+**surface_threshold too low (threshold should be raised):**
+- Most candidates scoring 0.70–0.75 are being rejected by humans
+- Ignored candidate ratio is >40% (team is seeing candidates they don't consider decisions)
+- Lead designer reports "too many irrelevant suggestions"
+
+**surface_threshold too high (threshold should be lowered):**
+- Users are frequently using manual proposal (Flow 5) for tickets that should have been surfaced automatically
+- Teams report that the system "missed" decisions that appear obviously decision-worthy in hindsight
+- Signal score distribution shows few candidates above threshold despite active ticket flow
+
+### Domain-Specific Calibration
+
+Incident-labeled tickets (`hotfix`, `P0`, `P1`, `incident`) warrant a lower effective surface_threshold (higher recall priority). The cost of missing an incident-driven decision — where rationale is especially important for post-incident review — is higher than the cost of surfacing a marginal candidate.
+
+Design-authored and planned decisions tolerate a higher threshold. The team is more likely to have made these decisions deliberately and to know what they decided without needing the system to surface it.
+
+Adjustment approach: apply a label-specific score multiplier at the candidate proposal stage. A `hotfix`-labeled ticket with a raw signal score of 0.65 gets surfaced because the multiplier brings it above threshold; a design ticket with the same score does not.
+
+### What NOT to Calibrate In MVP
+
+- Per-user threshold overrides (v2)
+- Automated threshold adjustment based on rolling metrics (v2)
+- Domain label discovery (domain labels are configured by admin, not auto-discovered)

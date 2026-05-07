@@ -83,7 +83,14 @@ Human confirmation promotes the link to 1.0. Human rejection creates a `confirma
 - 0.5–0.8: AI-inferred with meaningful supporting evidence
 - 0.1–0.4: speculative (temporal proximity, keyword overlap)
 
-**Confidence decay:** Inferred lineage edges that are never confirmed by a human are gradually downweighted over time. The intent is to prevent the lineage graph from accumulating a growing body of unreviewed inferences that appear as confident provenance. Edges below 0.4 are excluded from standard lineage traversal and appear only in investigation mode.
+**Lineage confidence is static after edge creation in MVP.** Values:
+- 1.0: human-created or human-confirmed
+- 0.7: AI-inferred with meaningful supporting evidence
+- 0.4: speculative (temporal proximity, keyword overlap)
+
+Edges with confidence below 0.4 are excluded from standard lineage traversal. They appear only in investigation mode.
+
+Confidence decay — gradual downweighting of unconfirmed AI-inferred edges — is explicitly deferred to v2. The lineage graph in MVP is not yet dense enough for decay to have observable effect. Decay will be introduced once the graph has sufficient coverage to make the distinction between confirmed and long-unconfirmed edges meaningful.
 
 **False-inference records:** Rejected lineage proposals are stored as `confirmation_actions` with `action: rejected_link`. These records feed back into the lineage inference model to avoid re-proposing the same incorrect relationships.
 
@@ -149,6 +156,51 @@ Confidence in this system is not a measure of whether the decision was a good on
 A `rationale_confidence: high` decision may have been a poor choice. A `rationale_confidence: unknown` decision may have been the right call. Confidence measures provenance quality, not decision quality.
 
 This distinction matters for how the UI presents confidence indicators. Labels like "well-documented" or "poorly documented" are more accurate and less misleading than "high quality" or "low quality."
+
+---
+
+## UI Presentation Layer
+
+The confidence model is multi-dimensional internally. The UI collapses it to a primary readable label with expandable detail.
+
+### Primary Display Label
+
+Each context surfaces a single confidence label derived from the most relevant dimension:
+
+| Context | Primary dimension | Label examples |
+|---|---|---|
+| Confirmation queue | Signal confidence | Surfaced with "strong signal" / "weak signal" indicator per candidate |
+| Deep editing view | Rationale confidence | "Well-documented", "Partially documented", "Weakly documented", "Reasoning lost" |
+| Canonization gate | Rationale confidence | Required setting, blocks canonization if unset |
+| Query results | Rationale confidence | Shown per cited event in evidence chain |
+| Lineage display | Lineage confidence | "Human-confirmed link" / "AI-suggested link" |
+
+**Label vocabulary:**
+
+| Rationale confidence value | User-facing label |
+|---|---|
+| `HIGH` | Well-documented |
+| `MEDIUM` | Partially documented |
+| `LOW` | Weakly documented |
+| `UNKNOWN` | Reasoning lost |
+
+"Reasoning lost" (not "unknown" or "low quality") is the accurate framing. The rationale is not absent from the record — it is genuinely unrecoverable from available evidence, and a human made that determination explicitly.
+
+### Expandable Detail
+
+Every confidence label is expandable into the dimensional breakdown:
+- Signal confidence: `0.82 — strong rationale and alternative framing signals detected`
+- Rationale confidence: `HIGH — rationale is explicitly stated in comment-842`
+- Entity resolution confidence: `1.0 — human-confirmed link`
+- Temporal confidence: `MEDIUM — estimated from last comment timestamp`
+
+This detail is visible on hover or expand. It is not shown by default. Most users do not need the breakdown; reviewers and leads do.
+
+### Confidence Is Not a Quality Score
+
+UI language must not imply that "well-documented" means the decision was good, or that "reasoning lost" means the decision was wrong. Confidence measures the epistemic quality of the *record*, not the operational quality of the *decision*.
+
+Use labels like "documentation coverage" or "provenance completeness" rather than "quality" in any UI text near these labels.
 
 ---
 

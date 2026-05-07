@@ -59,6 +59,7 @@ affected_systems         jsonb — array of named game systems
 alternatives_considered  jsonb — array with rejection reasons
 extraction_metadata      jsonb — extraction span references
 extraction_model_version text
+event_at_source          text — where the event_at estimate came from (e.g., "comment timestamp on GDE-001", "ticket resolvedAt", "human estimate during canonization", "unknown — inferred from context")
 ```
 
 **Null rationale as a valid canonical state:** `rationale: null` with `rationale_confidence: unknown` is an explicitly valid record. It represents "we know this decision happened, we cannot recover why." This is different from a field that was never examined. The system must distinguish absent rationale from unrecovered rationale.
@@ -106,6 +107,20 @@ MVP enum values:
 | `unknown` | Cannot be determined from available evidence |
 
 Two numerically identical balance changes are fundamentally different decisions if one is `incident_driven` and the other is `design_authored`. The former may need to be revisited once the incident resolves. The latter represents intentional design intent. Collapsing these into a single trigger category loses operationally important information.
+
+---
+
+## Timestamp Uncertainty and Source Traceability
+
+`event_at` is an estimate, not a fact. The system cannot always determine precisely when a decision was operationally made — it infers this from artifact timestamps, comment sequences, and context. `event_at_confidence` records how reliable the estimate is. `event_at_source` records where the estimate came from.
+
+`event_at_source` is populated during deep extraction and may be revised during human editing. Example values:
+- `"comment timestamp on GDE-001"` — the estimate came from a specific comment's timestamp
+- `"ticket resolvedAt"` — the estimate is the Jira/Linear ticket resolution timestamp
+- `"human estimate during canonization"` — a human directly provided the date
+- `"unknown — inferred from context"` — the extraction model could not identify a specific source
+
+When `event_at_source` is null, the timestamp provenance is unknown. This is surfaced in temporal reconstruction results so users can judge how precisely to interpret the query date.
 
 ---
 

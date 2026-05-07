@@ -211,3 +211,36 @@ The gap list is surfaced as actionable information, not empty space. Each gap is
 **Sparse lineage degrades lineage traversal.** Early in the system's lifetime, before many decisions are canonized, lineage traversal will return short chains that may appear to show "this decision came from nowhere." This is accurate — the provenance is genuinely sparse — but may mislead users expecting a dense history. The UI should communicate lineage sparsity explicitly.
 
 **NL intent classification errors compound.** If the orchestrator misclassifies "what did we believe in March 2024?" as a semantic search instead of a temporal reconstruction query, it returns the current canonical state rather than the historically accurate state. These two results may differ, and the user may not notice the difference. Intent classification must be monitored and improved iteratively.
+
+---
+
+## NL Query Guardrails
+
+Intent classification is a single point of failure for temporal queries. If the orchestrator misclassifies "what did we believe about weapon balance in March 2024?" as a semantic search, it returns the current canonical state rather than the historically accurate state. These two results may differ and the user may not notice. Guardrails prevent the most consequential class of misclassification.
+
+### Rule-Based Temporal Language Detection
+
+Before the LLM intent classifier runs, a rule-based check detects temporal query language. If temporal language is detected, temporal reconstruction is included in the query plan **unconditionally** — even if the classifier would not select it.
+
+Temporal language patterns include:
+- Temporal prepositions: "before", "after", "as of", "during", "prior to", "at the time of", "when", "in [month/year]"
+- Relative date references: "last week", "in Q1", "before the incident", "before patch [version]"
+- Historical framing: "what did we believe", "what existed", "what was the canonical understanding", "what context"
+- Date literals: `YYYY-MM-DD`, `Month YYYY`, `Q[N] YYYY`
+
+The rule-based check is fast (regex + keyword list) and runs before any LLM inference. A false positive (including temporal reconstruction when it wasn't needed) is a minor cost. A false negative (missing temporal reconstruction for a temporal query) produces a factually incorrect response. The asymmetry favors inclusion.
+
+### Classifier Confidence Disclosure
+
+The intent classifier returns a `classifierConfidence` score (0.0–1.0) alongside its `intentType` classification. If `classifierConfidence < 0.70`, the query response includes an ambiguity disclosure:
+
+> "I interpreted this as a [mode] query. If you were asking about [alternate interpretation], try rephrasing as: [example rephrasing]."
+
+This disclosure appears below the main response, not as an error. The system answers first, discloses uncertainty second.
+
+### Guardrail Non-Goals
+
+These are NOT guardrails in MVP:
+- Multi-turn query refinement (user asks follow-up to correct the interpretation) — v2
+- User feedback on intent classification ("this answer was wrong") — v2
+- Learning from prior query corrections — v2

@@ -175,3 +175,55 @@ This flow prevents AI visibility bias: only AI-detected decisions are surfaced b
    - **Dismiss**: acknowledge the flag, no changes needed
 
 Any changes made in option A create `state_transitions` entries with previous and new values.
+
+---
+
+## Flow 7: First-Time Setup (Empty-State Onboarding)
+
+**Trigger:** A new studio deploys the system. No canonical records exist. The first user opens the UI.
+
+**Where it happens:** Dedicated provenance UI, all views.
+
+**What the user sees on day 0:**
+- Timeline page: no canonical decisions displayed. The page shows coverage gaps by game system — a list of systems derived from domain label configuration with "0 decisions documented" per system. Each gap has a "Propose a decision for this system?" link.
+- Confirmation queue: may be empty (if no artifacts have been ingested yet) or populated with early candidates from the first ingestion run. If empty, shows: "No candidates yet — artifacts are being ingested. Check back soon, or propose a decision manually."
+- Query interface: fully functional. Queries return gap disclosures, not errors. The gap response includes: "No canonical decision record exists for [topic] yet — propose one?"
+
+**Onboarding prompt:**
+While artifacts ingest, the system surfaces a one-time prompt: "Start by recording a recent decision you know happened. This seeds your first canonical record and helps calibrate signal detection."
+
+Link → Flow 5 (Manual Decision Proposal)
+
+**First record milestone:**
+When the first canonical record is created (either via pipeline confirmation or manual proposal), the timeline page transitions from empty-state mode to active mode, and the first record is prominently surfaced.
+
+**Design notes:**
+- The empty state should convey progress and formation, not absence
+- Every empty-state view should name what is being formed ("Decision provenance for weapon_balance, economy, progression") rather than showing a generic "no results" message
+- Confirmation queue empty-state should not say "nothing to review" — say "Checking for new candidates" with a timestamp of the last ingestion run
+
+---
+
+## Flow 8: Queue Decay Recovery
+
+**Trigger:** Queue health metrics cross a warning or alert threshold (see adoption-playbook.md). Oldest candidate in queue is >14 days old, or confirmation throughput drops to 0 for 10+ days.
+
+**Where it happens:** Dedicated provenance UI — queue health banner visible on all pages; confirmation queue page.
+
+**What the lead sees:**
+- A persistent queue health banner (top of every page): "Confirmation queue needs attention — 8 candidates awaiting review, oldest 21 days old."
+- Clicking the banner opens the confirmation queue sorted by age (oldest first).
+
+**On the confirmation queue during decay recovery:**
+1. Queue shows candidate age prominently (e.g., "21 days ago") rather than burying the date
+2. A "Dismiss with reason" button is available for each candidate (in addition to Confirm/Reject/Needs Edit)
+3. Bulk "Dismiss all stale" option available for candidates older than N days — requires selecting a reason from a dropdown (not free text): "Not a decision-worthy discussion", "Already documented elsewhere", "Out of scope for this system"
+4. The queue page shows a recommendation if ignored ratio is high: "Consider raising your signal threshold to reduce candidate volume"
+
+**Bulk dismissal:**
+- Each bulk dismissal creates one `ConfirmationAction` record per candidate with `action: bulk_dismissed` and the selected reason
+- This prevents silent queue decay while maintaining the append-only action log
+- Bulk-dismissed candidates transition to `lifecycle_state: REJECTED` via the transition service (not direct mutation)
+
+**After recovery:**
+Queue health banner clears when all metrics return to healthy range. The weekly confirmation rate is used as the trailing indicator.

@@ -138,6 +138,30 @@ A full temporal reconstruction query would need to apply this revision history t
 
 ---
 
+## Uncertainty Disclosure in Reconstruction Results
+
+Temporal reconstruction does not treat all results as equally precise. Events with low temporal confidence are included in results but disclosed — they are not silently dropped, because their inclusion (with uncertainty flagged) is more useful than their absence.
+
+**Per-result fields surfaced in reconstruction output:**
+
+```
+event_at               — the timestamp used for reconstruction placement
+event_at_confidence    — 'high', 'medium', 'low', or null
+event_at_source        — where the estimate came from (see event-model.md)
+epistemic_state_as_of  — the reconstructed epistemic state on the query date
+```
+
+**Rules for uncertainty disclosure:**
+
+- Events with `event_at_confidence: low` are included in results and labeled: "Approximate date — correct within weeks or months."
+- Events with `event_at: null` are excluded from temporal reconstruction (no timestamp to reconstruct against).
+- Events with `event_at_source: null` are included but flagged: "Timestamp source unknown — estimate may be imprecise."
+- The reconstruction response text notes when low-confidence events are present: "Results include decisions with approximate timestamps. Dates marked as approximate may be off by days to weeks."
+
+**Uncertainty is information, not error.** Dropping low-confidence events from reconstruction would hide decisions that genuinely occurred around the query date. Better to include them with honest uncertainty than to produce a falsely clean result.
+
+---
+
 ## Temporal Reconstruction and Provenance Gaps
 
 When temporal reconstruction for date X returns no canonical decision events for a queried system, this is a provenance gap — not an error.

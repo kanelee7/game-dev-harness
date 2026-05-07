@@ -157,3 +157,58 @@ Minor changes (assignee update, label rename, description formatting) do not cre
 | `reviewed` or `canonical` | Any | Do not mutate the event. Create an `evidence_flag` linked to the new artifact version. Surface as "new evidence available" in dedicated UI. |
 
 **Critical rule:** A `reviewed` or `canonical` record is never silently mutated by reassessment. New evidence is held at arm's length until a human explicitly incorporates it. This preserves temporal reconstruction integrity: `canonized_at` remains the accurate timestamp of when the human reviewed the record, and the evidence that existed at that moment is frozen by FK.
+
+---
+
+## Possible-Duplicate Surfacing
+
+Entity resolution in MVP is conservative: one artifact maps to at most one candidate. The system does not auto-merge candidates that appear to refer to the same underlying decision. However, it does surface possible duplicates as a UI affordance — giving humans the information they need to make the merge decision themselves.
+
+**When it triggers:** After a new candidate is created, the system runs a pgvector similarity check against existing non-REJECTED `DecisionEvent` records. If cosine similarity between the new candidate's `proposedSummary` embedding and any existing event's embedding exceeds 0.85, the candidate is flagged.
+
+**How it's stored:** The flag is stored in `extractionMetadata` JSONB on the new candidate:
+
+```json
+{
+  "possibleDuplicateOf": [
+    {
+      "id": "existing-event-id",
+      "similarity": 0.91,
+      "proposedSummary": "Reduce weapon damage by 15% in response to TTK outliers"
+    }
+  ]
+}
+```
+
+No new schema column is required. The JSONB field is sufficient for MVP.
+
+**How it surfaces:** The confirmation UI displays a warning when `possibleDuplicateOf` is populated: "This candidate may overlap with an existing decision. Review before confirming." The user can dismiss the flag (no duplication) or link the records manually using a `responds_to` lineage edge and archive one of the candidates.
+
+**What does NOT happen:** The system does not auto-merge candidates. It does not prevent canonization of a flagged candidate — it only requires explicit dismissal. The conservative bias is preserved.
+
+**Why this matters:** Design, engineering, and QA tickets often discuss the same underlying decision from different team perspectives. Without possible-duplicate surfacing, all three may become separate canonical records with subtly different (and potentially contradictory) rationales. The surfacing gives humans the opportunity to recognize this and consolidate intentionally.
+
+---
+
+## Review Queue Decay
+
+Review queue decay is a named failure mode, not an edge case. It occurs when the confirmation loop degrades: candidates accumulate in the raw/draft queue without being confirmed or rejected, and the canonical layer stops growing.
+
+**Definition:** The confirmation loop is decaying when any of the following are true:
+- Confirmation throughput drops to 0 for 10+ consecutive days
+- Median candidate age in queue exceeds 14 days
+- Ignored candidate ratio (candidates >14 days old with no action) exceeds 60%
+
+**Why decay happens:**
+
+1. **Threshold miscalibration:** surface_threshold is set too low, flooding actors with low-quality candidates. Solution: raise threshold, review rejection patterns.
+2. **Notification non-delivery:** the Jira/Linear integration bot is down or misconfigured. Candidates are created but actors never see the notification.
+3. **Actor friction:** the confirmation UX is unfamiliar, takes more than 30 seconds, or the link to the confirmation interface is broken.
+4. **Bandwidth mismatch:** the system is surfacing candidates faster than the team can review them. Not a quality problem — a throughput problem. Solution: raise threshold, assign a dedicated reviewer, or enable domain-specific throttling.
+5. **Relevance mismatch:** the domain labels are capturing the wrong ticket types and actors don't recognize the candidates as decisions they made.
+
+**Detection:** The UI surfaces queue health metrics persistently — candidate count, oldest candidate age, trailing confirmation rate — without requiring navigation to a settings page. See adoption-playbook.md for thresholds and the intervention playbook.
+
+**Consequences of undetected decay:** The canonical layer stops growing. The system remains useful for whatever canonical records already exist, but new decisions are not being captured. Over time, the provenance layer diverges from operational reality. Teams that don't see value from the system (because the canonical layer is thin) stop confirming candidates, accelerating the decay.
+
+**Prevention over recovery:** Threshold calibration at day 30 and day 60 (see signal-detection.md) is the primary prevention mechanism. Decay is much easier to prevent than recover from. A team that hasn't confirmed candidates in 3 weeks is significantly harder to re-engage than one that confirms candidates routinely.

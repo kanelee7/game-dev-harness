@@ -3174,4 +3174,282 @@ A recruiter or technical reviewer running the demo should be able to:
 
 6. **Query an unknown system** and see the explicit provenance gap response — not an empty result, but "No canonical decision records found for: 'audio system'".
 
+---
+
+## Plan Amendments — Architecture Review 2026-05-07
+
+These amendments supersede or supplement individual task steps where there is a conflict. Subagent implementers must read this section before starting any task. The original task steps remain as implementation scaffolding, but these amendments are authoritative where they differ.
+
+**Cross-task constraint (all tasks):** No convenience state mutations. `lifecycleState` and `epistemicState` fields on `DecisionEvent` must only be changed through `transitionLifecycle` / `transitionEpistemic`. This applies in seed scripts, test fixtures, and all route handlers without exception.
+
+**Cross-task constraint (all tasks):** Enum names and canonical terminology from `docs/terminology.md` are frozen vocabulary. Do not introduce synonyms or alternate naming patterns anywhere in code, tests, or comments.
+
+---
+
+### Task 3 amendment — Core Types and State Machine
+
+- The `ExtractionSpan` type must make `start` and `end` optional: `start?: number | null`, `end?: number | null`. The `quote` field is the primary stable reference and must be non-null for any span that has a `comment_id`.
+- Add `eventAtSource: string | null` to `ExtractionResult` in `types.ts`.
+
+---
+
+### Task 5 amendment — Pre-Filter and Signal Detection
+
+- Ensure `SignalAssessment` records are queryable alongside their `ConfirmationAction` outcome (via FK on `DecisionEvent`). This `(signal_score, confirmation_outcome)` pairing is the calibration dataset. Add a comment in the signal-detect implementation pointing to this.
+
+---
+
+### Task 6 amendment — Candidate Creation
+
+After the candidate `DecisionEvent` is created, run a pgvector similarity check against existing non-REJECTED events:
+
+```typescript
+// After creating the candidate, check for possible duplicates
+const similar = await semanticSearch(candidate.proposedSummary, 3)
+const possibleDuplicates = similar
+  .filter(r => r.similarity > 0.85 && r.id !== candidate.id)
+  .map(r => ({ id: r.id, similarity: r.similarity, proposedSummary: r.proposedSummary }))
+
+if (possibleDuplicates.length > 0) {
+  await prisma.decisionEvent.update({
+    where: { id: candidate.id },
+    data: {
+      extractionMetadata: {
+        ...(candidate.extractionMetadata as object ?? {}),
+        possibleDuplicateOf: possibleDuplicates,
+      },
+    },
+  })
+}
+```
+
+Note: `semanticSearch` requires embeddings to exist for existing events. In the early stages of deployment (few or no embeddings), this check returns no results and is effectively a no-op. That is correct behavior.
+
+---
+
+### Task 7 amendment — Deep Extraction
+
+- The extraction prompt must ask for `eventAtSource` (a text description of where the `event_at` timestamp estimate came from) alongside `event_at` and `event_at_confidence`. Example values: `"comment timestamp on [comment-id]"`, `"ticket resolvedAt field"`, `"human estimate"`, `"unknown — inferred from overall context"`.
+- Add `eventAtSource: string | null` to the `ExtractionResult` type (parallel to `eventAtConfidence`).
+- The prompt must ask for `comment_id` and `quote` as primary span references; `start`/`end` offsets as optional secondary. Make this explicit in the prompt instruction.
+- After extraction, store `eventAtSource` in the `DecisionEvent` record (new column from migration 20260507000002).
+
+---
+
+### Task 8 amendment — Confirmation API
+
+Add a queue health endpoint:
+
+```typescript
+// GET /api/decisions/queue-health
+// Returns: { pendingCount, oldestAgeInDays, trailingConfirmationRate14d }
+```
+
+- `pendingCount`: count of `DecisionEvent` records with `lifecycleState IN ('RAW', 'DRAFT')` and `manuallyProposed = false`
+- `oldestAgeInDays`: days since `createdAt` of the oldest such record
+- `trailingConfirmationRate14d`: count of `ConfirmationAction` records created in last 14 days / count of candidates surfaced (above surface_threshold) in last 14 days
+
+---
+
+### Task 9 amendment — Canonization API
+
+Before canonizing a record, check for `possibleDuplicateOf` in `extractionMetadata`. If present and not dismissed, return a 409 with body:
+
+```json
+{
+  "error": "possible_duplicate_not_dismissed",
+  "message": "This record may be a duplicate of an existing decision. Review and dismiss the flag before canonizing.",
+  "possibleDuplicateOf": [...]
+}
+```
+
+Accept a `duplicateDismissed: true` flag in the request body to bypass this check. When `duplicateDismissed: true` is passed, log the dismissal in `ConfirmationAction` with `action: "duplicate_dismissed"`.
+
+---
+
+### Task 11 amendment — Lookup and Lineage Traversal
+
+- **No lineage confidence decay scheduler.** Lineage confidence is static after edge creation.
+- Static confidence values: 1.0 (human-confirmed), 0.7 (AI-inferred with supporting evidence), 0.4 (speculative floor).
+- The `confidence >= 0.4` filter in the recursive CTE remains correct.
+- Do not implement any time-based decay logic.
+
+---
+
+### Task 12 amendment — Temporal Reconstruction
+
+The `TemporalReconstructionResult` type must include per-result uncertainty fields:
+
+```typescript
+export interface TemporalReconstructionResult {
+  id: string
+  proposedSummary: string
+  eventAt: Date | null
+  eventAtConfidence: string | null
+  eventAtSource: string | null       // new field
+  epistemicStateAsOf: EpistemicState
+  lifecycleState: LifecycleState
+  rationaleConfidence: RationaleConfidence | null
+  triggerType: TriggerType | null
+}
+```
+
+The reconstruction response text must note when low-confidence events are present: "Results include decisions with approximate timestamps. Dates marked as approximate may be off by weeks."
+
+Events with `event_at_confidence: 'low'` must be included in results and labeled in the response — not silently dropped.
+
+---
+
+### Task 13 amendment — NL Query Orchestrator and API
+
+**Addition 1 — Rule-based temporal language detection (runs before LLM classifier):**
+
+```typescript
+const TEMPORAL_PATTERNS = [
+  /\b(before|after|as of|during|prior to|at the time of)\b/i,
+  /\b(what did we believe|what existed|what was the canonical|what context)\b/i,
+  /\b(in [a-z]+ \d{4}|q[1-4] \d{4}|\d{4}-\d{2}-\d{2})\b/i,
+  /\b(last week|last month|before the incident|before patch|before version)\b/i,
+]
+
+export function detectTemporalLanguage(query: string): boolean {
+  return TEMPORAL_PATTERNS.some(p => p.test(query))
+}
+```
+
+If `detectTemporalLanguage(query)` returns true, `TEMPORAL_RECONSTRUCTION` is included in the query plan unconditionally.
+
+**Addition 2 — Classifier confidence disclosure:**
+
+Add `classifierConfidence: number` to the intent classification output schema. If `classifierConfidence < 0.70`, append an ambiguity disclosure to the response:
+
+```
+"I interpreted this as a [intentType] query. If you were asking about historical state at a specific date, try rephrasing as: 'What was the canonical understanding of [topic] before [date]?'"
+```
+
+**Addition 3 — Admin signal stats endpoint (dev-only):**
+
+```typescript
+// GET /api/admin/signal-stats
+// Returns confirmation rate by signal score bucket
+// Only active when NODE_ENV !== 'production'
+```
+
+Returns:
+```json
+{
+  "buckets": [
+    { "range": "0.50-0.60", "total": 5, "confirmed": 1, "rejected": 2, "pending": 2 },
+    { "range": "0.60-0.70", "total": 8, "confirmed": 3, "rejected": 4, "pending": 1 },
+    { "range": "0.70-0.80", "total": 12, "confirmed": 9, "rejected": 2, "pending": 1 },
+    { "range": "0.80-1.00", "total": 6, "confirmed": 6, "rejected": 0, "pending": 0 }
+  ]
+}
+```
+
+---
+
+### Task 14 amendment — App Shell and Navigation
+
+Add a persistent queue health indicator to the nav layout:
+
+```tsx
+// Fetches /api/decisions/queue-health on each page load
+// Renders: "5 candidates · oldest 21 days" in amber if oldestAgeInDays >= 5
+// Renders: "5 candidates · oldest 21 days" in red if oldestAgeInDays >= 14
+// Renders: "N candidates" in muted text if all healthy
+// Links to /queue on click
+```
+
+The indicator should be visible on every page in the nav bar — not just on the queue page.
+
+---
+
+### Task 15 amendment — Decision Timeline and Detail Components
+
+**Confidence labels (replace raw enum display):**
+
+| `rationaleConfidence` value | UI label |
+|---|---|
+| `HIGH` | Well-documented |
+| `MEDIUM` | Partially documented |
+| `LOW` | Weakly documented |
+| `UNKNOWN` | Reasoning lost |
+| null | Not yet set |
+
+Primary label is shown inline. An expandable "show confidence detail" section reveals all relevant dimensions (signal confidence, rationale confidence, temporal confidence, event_at_source).
+
+**Possible-duplicate warning:**
+
+If `extractionMetadata.possibleDuplicateOf` is populated, render a warning card above the decision fields:
+
+```
+⚠ This record may overlap with: "[proposedSummary of possible duplicate]"
+[View possible duplicate] [Dismiss flag]
+```
+
+**Evidence chain / "show source quote":**
+
+Renders the `quote` field from the extraction span. Does NOT attempt to reconstruct highlight from character offsets. For spans with `quote: null`, displays: "Interpreted from overall discussion context — no specific passage identified."
+
+---
+
+### Task 16 amendment — Confirmation Queue and Query UI
+
+**Queue health indicator on queue page:**
+
+Show queue age per candidate (e.g., "21 days ago") prominently — not buried in the timestamp.
+
+**Bulk dismissal:**
+
+Add "Dismiss with reason" to each candidate in addition to Confirm/Reject/Needs Edit. Reason is required (dropdown, not free text): `["Not a decision-worthy discussion", "Already documented elsewhere", "Out of scope"]`.
+
+Bulk dismiss transitions candidate to `lifecycleState: REJECTED` via `transitionLifecycle` — not by direct write.
+
+Creates `ConfirmationAction` with `action: "bulk_dismissed"` and the selected reason in `notes`.
+
+**Signal confidence as triage indicator:**
+
+Show signal confidence (from `SignalAssessment`) as the primary confidence indicator in the confirmation queue. Rationale confidence is not set at this stage and must not be shown.
+
+---
+
+### Task 17 amendment — Demo Seed Data
+
+The seed must produce a realistic 30-day studio history, not just technically varied data:
+
+- **Timeline span:** decisions with `event_at` spread across the past 90 days (not all clustered at one point)
+- **Coverage:** 3–4 distinct game systems (weapon balance, economy, progression, matchmaking)
+- **eventAtSource:** every canonical decision must have a populated `eventAtSource` value
+- **Temporal uncertainty demo:** at least one decision with `event_at_confidence: 'LOW'` and a realistic `event_at_source: "unknown — inferred from context"`
+- **Stale candidate:** one RAW candidate with `createdAt` set >14 days ago — triggers queue health warning in demo
+- **Provenance gaps:** at least 2 game systems with no canonical records (for gap disclosure demo)
+- **Supersession chain:** at least one pair where decision B supersedes decision A, both for the same system, with `event_at` spaced at least 30 days apart
+- **Possible-duplicate flag:** one candidate with `extractionMetadata.possibleDuplicateOf` populated (to demonstrate the warning UI)
+- Seed commit message: `feat: add demo seed data — realistic 30-day studio history`
+
+---
+
+### Task 18 amendment — Demo Verification
+
+Add these verification steps:
+
+**Empty-state verification (add as Step 1, renumber existing steps):**
+- Temporarily drop seed data and reload timeline — verify empty state shows coverage gap prompts per system, not a blank screen
+- Verify confirmation queue empty state shows "Checking for new candidates" with last ingestion timestamp
+- Re-seed before continuing
+
+**Queue health verification (add as new step after queue verification):**
+- Verify queue health indicator in nav shows amber warning (stale candidate in seed data)
+- Click indicator → navigates to /queue
+- Verify stale candidate shows "21+ days ago" age prominently
+
+**eventAtSource display (add as new step):**
+- Navigate to decision with `event_at_confidence: LOW`
+- Expand confidence detail — verify `event_at_source` value is visible
+- Verify timestamp is labeled "Approximate date" in the UI
+
+**Cold-start demo scenario (add at end):**
+Run through: open empty-state timeline → query interface → receive gap disclosure → click "Propose a decision" → manual proposal flow → first canonical record appears on timeline.
+
 This demonstrates: retroactive extraction, human canonization, provenance integrity, temporal reconstruction, evidence chain surfacing, and gap disclosure — the core architectural thesis.

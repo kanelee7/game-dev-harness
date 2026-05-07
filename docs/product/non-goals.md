@@ -70,4 +70,6 @@ These are genuinely planned directions, but explicitly out of MVP scope. They ar
 
 **First-class extraction evidence table:** Normalized `extraction_evidence` table with indexed span lookups. The JSONB approach in MVP is a designed upgrade path — not a limitation to fix immediately.
 
+**Lineage confidence decay scheduler:** Gradual downweighting of long-unconfirmed AI-inferred lineage edges. The lineage graph must reach meaningful density (>100 edges) before decay has observable effect. Static confidence values are used in MVP. See future-directions.md.
+
 **Multi-tenant / multi-studio support:** MVP is single-tenant. Multi-tenancy is an infrastructure concern that should not drive v1 architecture decisions.

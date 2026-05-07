@@ -39,6 +39,8 @@ Example: A hotfix balance change responds_to a production incident. An emergency
 
 This edge type is particularly valuable for incident correlation queries: "show me all decisions that were made in response to incidents in this period."
 
+**`responds_to` as the manual deduplication path:** When a user determines that two candidate records appear to refer to the same underlying decision, they can link one to the other with a `responds_to` edge and canonize only the more complete record. The other enters `ARCHIVED` lifecycle state. This is the safe alternative to auto-merge: it preserves both records as evidence while making the relationship explicit. See ingestion-pipeline.md for possible-duplicate surfacing.
+
 ## Edge Record Structure
 
 ```
@@ -89,7 +91,12 @@ Lineage confidence is typed by how the edge was established:
 
 Confidence below 0.4 is retrieval-context-only — shown in investigation mode, not surfaced in standard lineage queries.
 
-Confidence decays if unconfirmed: AI-inferred edges that a human never engages with are gradually downweighted. This prevents the lineage graph from accumulating a growing body of unreviewed inferences that appear as confident provenance.
+**Lineage confidence is static after edge creation in MVP.** Revised values:
+- 1.0: human-created or human-confirmed
+- 0.7: AI-inferred with meaningful supporting evidence
+- 0.4: speculative (temporal proximity, keyword overlap only)
+
+Confidence decay (gradual downweighting of long-unconfirmed AI-inferred edges) is explicitly deferred to v2. The lineage graph must reach meaningful density before decay has observable effect. See future-directions.md.
 
 **False-inference records:** When a human rejects a proposed lineage link, the rejection is stored. The system learns which patterns produce false lineage proposals and avoids re-proposing them.
 
