@@ -81,6 +81,7 @@ model DecisionEvent {
   epistemicState         EpistemicState?
   eventAt                DateTime?
   eventAtConfidence      String?
+  eventAtSource          String?
   firstEvidenceAt        DateTime?
   primaryArtifactId      String?
   primaryArtifact        Artifact?            @relation("PrimaryArtifact", fields: [primaryArtifactId], references: [id])
