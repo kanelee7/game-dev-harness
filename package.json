@@ -9,7 +9,12 @@
     "lint": "eslint",
     "test": "vitest run tests/unit",
     "test:watch": "vitest tests/unit",
-    "test:int": "vitest run tests/integration"
+    "test:int": "vitest run tests/integration",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:setup": "bash scripts/db-setup.sh",
+    "db:reset:test": "bash scripts/db-reset-test.sh",
+    "db:migrate": "prisma migrate deploy"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
