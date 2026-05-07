@@ -1,4 +1,4 @@
-import { Artifact } from '@prisma/client'
+import { Artifact, Prisma } from '@prisma/client'
 import { prisma } from '@/lib/db/client'
 import { ParsedTicketContent } from '@/lib/types'
 
@@ -69,7 +69,8 @@ function analyzeChanges(
     reasons.push(`${substantiveNewComments.length} new substantive comment(s) added`)
   }
 
-  // Check for status resolved transition
+  // Check for transition INTO resolved — movement between resolved statuses (done→closed)
+  // is intentionally not tracked: both are terminal states with no new decision signal.
   const previousStatusLower = previous.status.toLowerCase()
   const currentStatusLower = current.status.toLowerCase()
   if (RESOLVED_STATUSES.has(currentStatusLower) && !RESOLVED_STATUSES.has(previousStatusLower)) {
@@ -119,8 +120,8 @@ export async function ingestMockArtifact(input: MockTicketInput): Promise<Ingest
         sourceUrl: null,
         artifactVersion: 1,
         previousArtifactId: null,
-        rawPayload: input as object,
-        parsedContent: parsedContent as object,
+        rawPayload: input as unknown as Prisma.InputJsonValue,
+        parsedContent: parsedContent as unknown as Prisma.InputJsonValue,
         artifactType: 'ticket',
         connectorVersion: '1.0.0',
         sourceCreatedAt: input.sourceCreatedAt ? new Date(input.sourceCreatedAt) : null,
