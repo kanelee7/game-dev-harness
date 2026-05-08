@@ -12,6 +12,8 @@ export interface SignalDetectResult {
   signalScore?: number
   assessmentId?: string
   shouldSurface?: boolean
+  proposedSummary?: string
+  triggerHint?: string
 }
 
 // Calibration dataset: SignalAssessment.signalScore paired with ConfirmationAction.action.
@@ -21,7 +23,7 @@ export interface SignalDetectResult {
 export async function detectSignals(artifactId: string): Promise<SignalDetectResult> {
   const artifact = await prisma.artifact.findUniqueOrThrow({ where: { id: artifactId } })
 
-  const content = artifact.parsedContent as ParsedTicketContent
+  const content = artifact.parsedContent as unknown as ParsedTicketContent
 
   if (!passesPreFilter(content)) {
     return { passed: false, reason: 'pre-filter' }
@@ -50,5 +52,7 @@ export async function detectSignals(artifactId: string): Promise<SignalDetectRes
     signalScore: result.signalScore,
     assessmentId: assessment.id,
     shouldSurface: result.signalScore >= SURFACE_THRESHOLD,
+    proposedSummary: result.proposedSummary,
+    triggerHint: result.triggerHint,
   }
 }
