@@ -6,6 +6,10 @@ import type { ParsedTicketContent } from '@/lib/types'
 const SURFACE_THRESHOLD = Number(process.env.SURFACE_THRESHOLD ?? 0.70)
 const STORE_THRESHOLD = Number(process.env.STORE_THRESHOLD ?? 0.50)
 
+if (isNaN(SURFACE_THRESHOLD) || isNaN(STORE_THRESHOLD)) {
+  throw new Error('signal-detect: SURFACE_THRESHOLD and STORE_THRESHOLD must be numeric')
+}
+
 export interface SignalDetectResult {
   passed: boolean
   reason: 'pre-filter' | 'below-threshold' | 'ok'

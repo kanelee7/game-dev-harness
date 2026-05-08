@@ -85,8 +85,10 @@ export async function runPipeline(artifactId: string): Promise<PipelineResult> {
         where: { id: event.id },
         data: {
           extractionMetadata: {
-            ...(event.extractionMetadata as object ?? {}),
-            possibleDuplicateOf: possibleDuplicates as unknown as object,
+            ...(event.extractionMetadata != null
+              ? (event.extractionMetadata as Record<string, unknown>)
+              : {}),
+            possibleDuplicateOf: possibleDuplicates,
           },
         },
       })
