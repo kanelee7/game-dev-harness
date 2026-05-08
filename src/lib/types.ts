@@ -50,7 +50,7 @@ export interface ExtractionResult {
   alternativesConsidered: Array<{ description: string; rejectedBecause: string }>
   eventAt: string | null
   eventAtConfidence: 'high' | 'medium' | 'low'
-  eventAtSource: string | null
+  eventAtSource: string
   extractionMetadata: {
     rationaleSpans: ExtractionSpan[]
     triggerTypeSpans: ExtractionSpan[]

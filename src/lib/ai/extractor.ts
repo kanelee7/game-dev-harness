@@ -6,6 +6,10 @@ const client = new Anthropic()
 
 export const EXTRACTION_MODEL_VERSION = 'extractor-v1.0'
 
+const RC_VALUES = new Set<string>(['HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'])
+const TT_VALUES = new Set<string>(['INCIDENT_DRIVEN', 'TELEMETRY_DRIVEN', 'DESIGN_AUTHORED', 'COMMUNITY_DRIVEN', 'EXTERNAL_DRIVEN', 'PLANNED', 'UNKNOWN'])
+const EAC_VALUES = new Set<string>(['high', 'medium', 'low'])
+
 function buildExtractionPrompt(content: ParsedTicketContent): string {
   return `Extract a structured provenance record from this game development ticket.
 
@@ -81,7 +85,6 @@ export async function extractDecision(content: ParsedTicketContent): Promise<Ext
   }
 
   // Validate and normalize rationale_confidence
-  const RC_VALUES = new Set(['HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'])
   const rationaleConfidenceRaw = typeof p['rationale_confidence'] === 'string'
     ? p['rationale_confidence'].toUpperCase()
     : ''
@@ -90,7 +93,6 @@ export async function extractDecision(content: ParsedTicketContent): Promise<Ext
   }
 
   // Validate and normalize trigger_type
-  const TT_VALUES = new Set(['INCIDENT_DRIVEN', 'TELEMETRY_DRIVEN', 'DESIGN_AUTHORED', 'COMMUNITY_DRIVEN', 'EXTERNAL_DRIVEN', 'PLANNED', 'UNKNOWN'])
   const triggerTypeRaw = typeof p['trigger_type'] === 'string'
     ? p['trigger_type'].toUpperCase()
     : ''
@@ -109,8 +111,10 @@ export async function extractDecision(content: ParsedTicketContent): Promise<Ext
   }
 
   // Validate event_at_confidence
-  const EAC_VALUES = new Set(['high', 'medium', 'low'])
-  if (typeof p['event_at_confidence'] !== 'string' || !EAC_VALUES.has(p['event_at_confidence'])) {
+  const eacRaw = typeof p['event_at_confidence'] === 'string'
+    ? p['event_at_confidence'].toLowerCase()
+    : ''
+  if (!EAC_VALUES.has(eacRaw)) {
     throw new Error(`extractor: event_at_confidence missing or invalid: ${p['event_at_confidence']}`)
   }
 
@@ -141,7 +145,7 @@ export async function extractDecision(content: ParsedTicketContent): Promise<Ext
       rejectedBecause: typeof a['rejected_because'] === 'string' ? a['rejected_because'] : '',
     })),
     eventAt: typeof p['event_at'] === 'string' ? p['event_at'] : null,
-    eventAtConfidence: p['event_at_confidence'] as 'high' | 'medium' | 'low',
+    eventAtConfidence: eacRaw as 'high' | 'medium' | 'low',
     eventAtSource: (p['event_at_source'] as string).trim(),
     extractionMetadata: {
       rationaleSpans: toSpans(p['rationale_spans']),
