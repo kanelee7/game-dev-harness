@@ -45,7 +45,12 @@ export async function PATCH(
   { params }: { params: { id: string } }
 ) {
   try {
-    const body = await req.json()
+    let body: Record<string, unknown>
+    try {
+      body = await req.json() as Record<string, unknown>
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+    }
 
     // Step 1: Fetch current event to get lifecycleState
     const current = await prisma.decisionEvent.findUnique({

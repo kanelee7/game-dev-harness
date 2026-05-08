@@ -11,10 +11,15 @@ export async function POST(
   { params }: { params: { id: string } }
 ) {
   try {
-    const body = await req.json()
-    const { action, notes } = body
+    let body: Record<string, unknown>
+    try {
+      body = await req.json() as Record<string, unknown>
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+    }
+    const { action, notes } = body as { action: ConfirmationActionType; notes?: string }
     // TODO: replace with authenticated user identity from session
-    const actor: string = body.actor ?? 'demo-user'
+    const actor: string = (body.actor as string | undefined) ?? 'demo-user'
 
     // Step 1: Validate action is one of the three allowed values
     if (!ALLOWED_ACTIONS.includes(action as ConfirmationActionType)) {
