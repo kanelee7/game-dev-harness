@@ -8,9 +8,10 @@ type ConfirmationActionType = typeof ALLOWED_ACTIONS[number]
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     let body: Record<string, unknown>
     try {
       body = await req.json() as Record<string, unknown>
@@ -31,7 +32,7 @@ export async function POST(
 
     // Step 2: Fetch current event to validate lifecycle state for the action
     const event = await prisma.decisionEvent.findUnique({
-      where: { id: params.id },
+      where: { id },
     })
 
     if (!event) {
@@ -81,7 +82,7 @@ export async function POST(
     // Audit record precedes action (Invariant 9.2 — ConfirmationAction is append-only)
     await prisma.confirmationAction.create({
       data: {
-        decisionEventId: params.id,
+        decisionEventId: id,
         action,
         actor,
         notes: notes ?? null,
@@ -93,15 +94,15 @@ export async function POST(
     if (action === 'confirm') {
       // 'confirm': trigger deep extraction → event moves to DRAFT
       // ConfirmationAction already created above
-      await runDeepExtraction(params.id, actor)
-      const updated = await prisma.decisionEvent.findUniqueOrThrow({ where: { id: params.id } })
+      await runDeepExtraction(id, actor)
+      const updated = await prisma.decisionEvent.findUniqueOrThrow({ where: { id } })
       return NextResponse.json({ status: 'draft', event: updated })
     }
 
     if (action === 'reject') {
       // 'reject': lifecycle transition to REJECTED
       // ConfirmationAction already created above
-      await transitionLifecycle(params.id, 'REJECTED', actor, notes)
+      await transitionLifecycle(id, 'REJECTED', actor, notes)
       return NextResponse.json({ status: 'rejected' })
     }
 

@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/db/client'
-import { extractDecision, EXTRACTION_MODEL_VERSION } from '@/lib/ai/extractor'
+import { extractDecision, EXTRACTION_MODEL_VERSION, getExtractionPromptHash } from '@/lib/ai/extractor'
 import { transitionLifecycle } from '@/lib/state-machine'
 import type { ParsedTicketContent } from '@/lib/types'
 
@@ -17,12 +17,14 @@ export async function runDeepExtraction(decisionEventId: string, actor: string):
   const artifactId = event.primaryArtifact.id
 
   const extracted = await extractDecision(content)
+  const promptHash = getExtractionPromptHash(content)
 
   // Backfill artifactId into all span objects (extractor sets '' as placeholder)
   const backfill = (spans: typeof extracted.extractionMetadata.rationaleSpans) =>
     spans.map(s => ({ ...s, artifactId }))
 
   const extractionMetadata: Record<string, unknown> = {
+    promptHash,
     rationaleSpans: backfill(extracted.extractionMetadata.rationaleSpans),
     triggerTypeSpans: backfill(extracted.extractionMetadata.triggerTypeSpans),
     alternativesSpans: backfill(extracted.extractionMetadata.alternativesSpans),

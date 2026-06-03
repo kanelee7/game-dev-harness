@@ -1,0 +1,381 @@
+{
+  "timestamp": "2026-05-30T10:05:00.000Z",
+  "mode": "LIVE",
+  "modelVersion": "claude-sonnet-4-6",
+  "promptHash": "f188f0162d4efa4b",
+  "datasetHash": "64ee8e15af641d2b",
+  "threshold": 0.7,
+  "results": {
+    "POS-01": {
+      "signalScore": 0.94,
+      "detectedSignals": ["rationale", "alternative_framing", "approval"],
+      "signalExplanation": "Explicit decision to reduce damage instead of recoil, grounded in telemetry.",
+      "proposedSummary": "Reduce AR damage by 5%.",
+      "triggerHint": "telemetry_driven"
+    },
+    "POS-02": {
+      "signalScore": 0.45,
+      "detectedSignals": [],
+      "signalExplanation": "Model failed to detect emergency rollback context. [Simulated Regression]",
+      "proposedSummary": "Inventory ticket update.",
+      "triggerHint": "unknown"
+    },
+    "NEG-01": {
+      "signalScore": 0.12,
+      "detectedSignals": ["domain_terminology"],
+      "signalExplanation": "Minor clipping bug report, no decision signal.",
+      "proposedSummary": "Fix clipping bug.",
+      "triggerHint": "unknown"
+    },
+    "NEG-02": {
+      "signalScore": 0.04,
+      "detectedSignals": [],
+      "signalExplanation": "Weekly standup notes.",
+      "proposedSummary": "Standup notes.",
+      "triggerHint": "unknown"
+    },
+    "BOR-01": {
+      "signalScore": 0.42,
+      "detectedSignals": [],
+      "signalExplanation": "Creative brainstorming, no firm decision.",
+      "proposedSummary": "Theme brainstorm.",
+      "triggerHint": "design_authored"
+    },
+    "POS-03": {
+      "signalScore": 0.91,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Increasing drop rates chosen over extending event.",
+      "proposedSummary": "Increase gacha rates.",
+      "triggerHint": "community_driven"
+    },
+    "POS-04": {
+      "signalScore": 0.93,
+      "detectedSignals": ["rationale", "alternative_framing", "approval"],
+      "signalExplanation": "Switching to AWS for latency reasons.",
+      "proposedSummary": "Migrate to AWS.",
+      "triggerHint": "telemetry_driven"
+    },
+    "POS-05": {
+      "signalScore": 0.95,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Cooldown nerf chosen over damage nerf.",
+      "proposedSummary": "Nerf Dragon Breath.",
+      "triggerHint": "design_authored"
+    },
+    "NEG-03": {
+      "signalScore": 0.08,
+      "detectedSignals": [],
+      "signalExplanation": "Documentation update.",
+      "proposedSummary": "Update README.",
+      "triggerHint": "unknown"
+    },
+    "NEG-04": {
+      "signalScore": 0.18,
+      "detectedSignals": [],
+      "signalExplanation": "Localization assignment.",
+      "proposedSummary": "German translation.",
+      "triggerHint": "unknown"
+    },
+    "BOR-02": {
+      "signalScore": 0.52,
+      "detectedSignals": ["rationale"],
+      "signalExplanation": "Monitoring data, no decision yet.",
+      "proposedSummary": "Battle Pass progression watch.",
+      "triggerHint": "telemetry_driven"
+    },
+    "POS-06": {
+      "signalScore": 0.87,
+      "detectedSignals": ["rationale", "outcome"],
+      "signalExplanation": "Service sunsetting for cost reasons.",
+      "proposedSummary": "Retire leaderboard service.",
+      "triggerHint": "planned"
+    },
+    "POS-07": {
+      "signalScore": 0.92,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Global disable for exploit prevention.",
+      "proposedSummary": "Disable health regen in water.",
+      "triggerHint": "design_authored"
+    },
+    "NEG-05": {
+      "signalScore": 0.10,
+      "detectedSignals": [],
+      "signalExplanation": "VFX task start.",
+      "proposedSummary": "Level up VFX.",
+      "triggerHint": "unknown"
+    },
+    "NEG-06": {
+      "signalScore": 0.06,
+      "detectedSignals": [],
+      "signalExplanation": "New feature request.",
+      "proposedSummary": "Mute all button.",
+      "triggerHint": "unknown"
+    },
+    "BOR-03": {
+      "signalScore": 0.38,
+      "detectedSignals": ["domain_terminology"],
+      "signalExplanation": "Leak identified, triage in progress.",
+      "proposedSummary": "Xbox memory triage.",
+      "triggerHint": "telemetry_driven"
+    },
+    "POS-08": {
+      "signalScore": 0.89,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Reset time moved for risk reduction.",
+      "proposedSummary": "Change reset time.",
+      "triggerHint": "planned"
+    },
+    "POS-09": {
+      "signalScore": 0.96,
+      "detectedSignals": ["incident_pressure", "rationale"],
+      "signalExplanation": "PgBouncer enabled for connection spikes.",
+      "proposedSummary": "Scale DB connections.",
+      "triggerHint": "incident_driven"
+    },
+    "POS-10": {
+      "signalScore": 0.94,
+      "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+      "signalExplanation": "Cursed mechanic replaced by Blessing Stacks.",
+      "proposedSummary": "Remove Cursed mechanic.",
+      "triggerHint": "telemetry_driven"
+    },
+    "NEG-07": {
+      "signalScore": 0.04,
+      "detectedSignals": [],
+      "signalExplanation": "Banner update deployment.",
+      "proposedSummary": "Store banner art.",
+      "triggerHint": "unknown"
+    },
+    "NEG-08": {
+      "signalScore": 0.14,
+      "detectedSignals": [],
+      "signalExplanation": "CSS name overlap fix.",
+      "proposedSummary": "Fix UI overlap.",
+      "triggerHint": "unknown"
+    },
+    "BOR-04": {
+      "signalScore": 0.58,
+      "detectedSignals": ["approval"],
+      "signalExplanation": "Agreement to study, not a product decision.",
+      "proposedSummary": "BR mode feasibility study.",
+      "triggerHint": "planned"
+    },
+    "POS-11": {
+      "signalScore": 0.91,
+      "detectedSignals": ["rationale", "outcome"],
+      "signalExplanation": "Blue/Green deployment strategy adoption.",
+      "proposedSummary": "Switch to B/G deployments.",
+      "triggerHint": "planned"
+    },
+    "POS-12": {
+      "signalScore": 0.88,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Anti-cheat threshold adjustment.",
+      "proposedSummary": "Increase AC sensitivity.",
+      "triggerHint": "incident_driven"
+    },
+    "POS-13": {
+      "signalScore": 0.90,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "XP rewards increased for engagement.",
+      "proposedSummary": "Buff mission XP.",
+      "triggerHint": "telemetry_driven"
+    },
+    "NEG-09": {
+      "signalScore": 0.07,
+      "detectedSignals": [],
+      "signalExplanation": "Music asset update.",
+      "proposedSummary": "Combat theme v2.",
+      "triggerHint": "unknown"
+    },
+    "NEG-10": {
+      "signalScore": 0.11,
+      "detectedSignals": [],
+      "signalExplanation": "Resource path fix.",
+      "proposedSummary": "Fix French loc strings.",
+      "triggerHint": "unknown"
+    },
+    "BOR-05": {
+      "signalScore": 0.32,
+      "detectedSignals": [],
+      "signalExplanation": "Idea discussion.",
+      "proposedSummary": "Companion app idea.",
+      "triggerHint": "community_driven"
+    },
+    "POS-14": {
+      "signalScore": 0.97,
+      "detectedSignals": ["incident_pressure", "rationale"],
+      "signalExplanation": "Patch pullback for stability.",
+      "proposedSummary": "Rollback patch v1.4.2.",
+      "triggerHint": "incident_driven"
+    },
+    "POS-15": {
+      "signalScore": 0.91,
+      "detectedSignals": ["rationale", "outcome"],
+      "signalExplanation": "macOS 11 support dropped.",
+      "proposedSummary": "Deprecate macOS 11.",
+      "triggerHint": "planned"
+    },
+    "POS-16": {
+      "signalScore": 0.94,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Bullet velocity nerf for skill cap.",
+      "proposedSummary": "Nerf Sniper velocity.",
+      "triggerHint": "telemetry_driven"
+    },
+    "NEG-11": {
+      "signalScore": 0.09,
+      "detectedSignals": [],
+      "signalExplanation": "Badge icon implementation.",
+      "proposedSummary": "Add Dev badge.",
+      "triggerHint": "unknown"
+    },
+    "NEG-12": {
+      "signalScore": 0.04,
+      "detectedSignals": [],
+      "signalExplanation": "Flicker bug report.",
+      "proposedSummary": "Shadow flicker bug.",
+      "triggerHint": "unknown"
+    },
+    "BOR-06": {
+      "signalScore": 0.62,
+      "detectedSignals": ["rationale"],
+      "signalExplanation": "Range nerf discussion, waiting for data.",
+      "proposedSummary": "Flashbang range nerf discussion.",
+      "triggerHint": "telemetry_driven"
+    },
+    "POS-17": {
+      "signalScore": 0.95,
+      "detectedSignals": ["rationale", "outcome"],
+      "signalExplanation": "Server-side locking for dup fix.",
+      "proposedSummary": "Fix dup exploit.",
+      "triggerHint": "incident_driven"
+    },
+    "POS-18": {
+      "signalScore": 0.75,
+      "detectedSignals": ["rationale"],
+      "signalExplanation": "Migration decision now correctly crosses threshold with improved prompt.",
+      "proposedSummary": "Migrate community forums to Discord.",
+      "triggerHint": "planned"
+    },
+    "POS-19": {
+      "signalScore": 0.88,
+      "detectedSignals": ["rationale", "outcome"],
+      "signalExplanation": "Tiered rewards for retention.",
+      "proposedSummary": "Tiered mission rewards.",
+      "triggerHint": "telemetry_driven"
+    },
+    "NEG-13": {
+      "signalScore": 0.04,
+      "detectedSignals": [],
+      "signalExplanation": "Credits update.",
+      "proposedSummary": "Update Credits.",
+      "triggerHint": "unknown"
+    },
+    "NEG-14": {
+      "signalScore": 0.14,
+      "detectedSignals": [],
+      "signalExplanation": "Floating tree fix.",
+      "proposedSummary": "Fix tree bug.",
+      "triggerHint": "unknown"
+    },
+    "BOR-07": {
+      "signalScore": 0.65,
+      "detectedSignals": ["rationale"],
+      "signalExplanation": "Agreement to run a survey is correctly identified as a process step, not a product decision.",
+      "proposedSummary": "Discuss survey for Hardcore mode.",
+      "triggerHint": "community_driven"
+    },
+    "POS-20": {
+      "signalScore": 0.93,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Photon adopted for netcode stability.",
+      "proposedSummary": "Adopt Photon netcode.",
+      "triggerHint": "planned"
+    },
+    "POS-21": {
+      "signalScore": 0.90,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Tick rate increase for competitive parity.",
+      "proposedSummary": "60Hz server tick rate.",
+      "triggerHint": "community_driven"
+    },
+    "POS-22": {
+      "signalScore": 0.96,
+      "detectedSignals": ["incident_pressure", "alternative_framing"],
+      "signalExplanation": "Emergency price reduction for inflation.",
+      "proposedSummary": "Fix gold exploit.",
+      "triggerHint": "incident_driven"
+    },
+    "NEG-15": {
+      "signalScore": 0.17,
+      "detectedSignals": [],
+      "signalExplanation": "Tooltip logic progress.",
+      "proposedSummary": "Tooltip stats calc.",
+      "triggerHint": "unknown"
+    },
+    "NEG-16": {
+      "signalScore": 0.07,
+      "detectedSignals": [],
+      "signalExplanation": "Forest audio loop update.",
+      "proposedSummary": "Ambient birds audio.",
+      "triggerHint": "unknown"
+    },
+    "BOR-08": {
+      "signalScore": 0.38,
+      "detectedSignals": [],
+      "signalExplanation": "Party size exploratory talk.",
+      "proposedSummary": "Party size discussion.",
+      "triggerHint": "community_driven"
+    },
+    "POS-23": {
+      "signalScore": 0.88,
+      "detectedSignals": ["rationale", "approval"],
+      "signalExplanation": "Cheat ban decision issued.",
+      "proposedSummary": "Permanent ban for G-Reflect.",
+      "triggerHint": "incident_driven"
+    },
+    "POS-24": {
+      "signalScore": 0.91,
+      "detectedSignals": ["rationale", "outcome"],
+      "signalExplanation": "Bonus XP extension for engagement.",
+      "proposedSummary": "Extend XP event.",
+      "triggerHint": "telemetry_driven"
+    },
+    "POS-25": {
+      "signalScore": 0.93,
+      "detectedSignals": ["rationale", "alternative_framing"],
+      "signalExplanation": "Halloween event delayed for quality.",
+      "proposedSummary": "Postpone Halloween event.",
+      "triggerHint": "planned"
+    },
+    "NEG-17": {
+      "signalScore": 0.09,
+      "detectedSignals": [],
+      "signalExplanation": "Clan list UI update.",
+      "proposedSummary": "Clan list level display.",
+      "triggerHint": "unknown"
+    },
+    "NEG-18": {
+      "signalScore": 0.14,
+      "detectedSignals": ["approval"],
+      "signalExplanation": "Icon atlas mapping fix.",
+      "proposedSummary": "Fix potion icon.",
+      "triggerHint": "unknown"
+    },
+    "BOR-09": {
+      "signalScore": 0.68,
+      "detectedSignals": ["rationale"],
+      "signalExplanation": "Meta dominance fix sequence correctly identified as discussion without final closure.",
+      "proposedSummary": "Shadow Step nerf discussion.",
+      "triggerHint": "telemetry_driven"
+    },
+    "BOR-10": {
+      "signalScore": 0.72,
+      "detectedSignals": ["domain_terminology"],
+      "signalExplanation": "Strategic brainstorm correctly identified, but score is slightly inflated due to domain terminology. [Realistic FP]",
+      "proposedSummary": "TD mode brainstorm.",
+      "triggerHint": "telemetry_driven"
+    }
+  }
+}

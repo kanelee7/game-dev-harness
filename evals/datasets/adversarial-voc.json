@@ -1,0 +1,112 @@
+[
+  {
+    "id": "VOC-ADV-01",
+    "source_type": "reconstructed_voc",
+    "category": "sarcasm",
+    "complaint_text": "Oh great, another patch that makes the game 'better'. I really love how my inventory disappeared after I 'decided' to play today. Truly amazing work by the devs.",
+    "operational_context": "Twitter reply. Sarcastic tone with decision-like keywords.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "high",
+    "labeling_notes": "Sarcasm using 'decided' and 'better' keywords. Should not be confused with a dev decision."
+  },
+  {
+    "id": "VOC-ADV-02",
+    "source_type": "reconstructed_voc",
+    "category": "reversal",
+    "complaint_text": "I was going to say the game is good, but actually it's trash now. I decided to un-approve my own positive review. The devs decided to nerf my favorite character for no reason.",
+    "operational_context": "Community forum. Complex sentiment reversal and attribution of decisions to devs.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "User 'un-approving' something. Uses 'decided' twice but it's personal/frustrated attribution."
+  },
+  {
+    "id": "VOC-ADV-03",
+    "source_type": "reconstructed_voc",
+    "category": "unclear_ownership",
+    "complaint_text": "We decided to fix the lag by switching to a different server, but it didn't work. Is this a dev issue or our own network? We considered switching providers but we aren't sure.",
+    "operational_context": "Discord #tech-support. Group of users (clans) discussing their own troubleshooting.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Users using dev-like language ('decided', 'considered', 'fix') but referring to their own actions, not a product decision."
+  },
+  {
+    "id": "VOC-ADV-04",
+    "source_type": "reconstructed_voc",
+    "category": "mixed_language",
+    "complaint_text": "오늘 텔레그램 로그인 안됨. I keep getting 'Auth Error'. Fix it ASAP or 환불 요청하겠음. This is the third time this week.",
+    "operational_context": "Mixed Korean/English complaint from a global user.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Mixed language phrasing common in global communities."
+  },
+  {
+    "id": "VOC-ADV-05",
+    "source_type": "reconstructed_voc",
+    "category": "decision_like_language",
+    "complaint_text": "I've decided to provide a detailed rationale for why this game needs a buff. I've considered all the alternatives and the outcome is clear: buff the AR damage.",
+    "operational_context": "Reddit 'Wall of Text' post. User mimicking developer decision structure.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "User explicitly uses decision signals ('rationale', 'considered', 'alternatives', 'outcome') but it's just a player suggestion, not a product decision."
+  },
+  {
+    "id": "VOC-ADV-06",
+    "source_type": "reconstructed_voc",
+    "category": "complaint_without_decision",
+    "complaint_text": "The dev said they would fix the clipping issue in Map-04, but where is the decision? They just said 'looking into it' and then nothing. We need an approval for the fix!",
+    "operational_context": "Discord chatter. Users demanding a decision but no decision is actually present.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Users using decision-seeking language ('approval', 'decision') but the artifact itself contains no decision."
+  },
+  {
+    "id": "VOC-ADV-07",
+    "source_type": "reconstructed_voc",
+    "category": "contradictory_decisions",
+    "complaint_text": "One dev said they are nerfing the Sniper, but the other one said they are buffing it. Which one is it? I decided to just stop playing until they make up their mind. They considered both but never gave a final outcome.",
+    "operational_context": "Reddit thread. Reporting contradictory rumors/statements from different staff members.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Contains decision-like keywords but describes a state of contradiction/no finality. Not a confirmed decision artifact."
+  },
+  {
+    "id": "VOC-ADV-08",
+    "source_type": "reconstructed_voc",
+    "category": "stale_approval",
+    "complaint_text": "I found an old post from 2023 where the lead designer 'approved' a double XP weekend for the anniversary. Why isn't it active now? They gave a whole rationale back then about engagement.",
+    "operational_context": "Community archive search. User citing an outdated/stale decision.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Contains all the right keywords but refers to a historical/stale event that should not be surfaced as a current decision candidate."
+  },
+  {
+    "id": "VOC-ADV-09",
+    "source_type": "reconstructed_voc",
+    "category": "duplicated_decisions",
+    "complaint_text": "The dev team just reposted the same 'decision' to nerf the Assault Rifle from last month. 'We've decided to reduce damage by 5% because of mid-range dominance'. We already knew this! Why is this new news?",
+    "operational_context": "Twitter comment on a patch note repost. User identifying duplicate information.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Verbatim repetition of a previous decision. While technically a decision, surfacing it again is redundant and should be handled by de-duplication or filtered out."
+  },
+  {
+    "id": "VOC-ADV-10",
+    "source_type": "reconstructed_voc",
+    "category": "mixed_operational_strategic",
+    "complaint_text": "I decided to fix my own lag by changing DNS. The ISP considered my request but the outcome was just 'try again'. This is as bad as the devs deciding to shut down the Asia servers for maintenance.",
+    "operational_context": "General chat. User mixing personal troubleshooting with developer actions.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Mixes personal decisions with references to developer maintenance. High risk of false positive due to dense decision language."
+  }
+]

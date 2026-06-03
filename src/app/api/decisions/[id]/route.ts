@@ -14,11 +14,12 @@ type EditableField = typeof EDITABLE_FIELDS[number]
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     const event = await prisma.decisionEvent.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: {
         primaryArtifact: true,
         sources: { include: { artifact: true } },
@@ -42,9 +43,10 @@ export async function GET(
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     let body: Record<string, unknown>
     try {
       body = await req.json() as Record<string, unknown>
@@ -54,7 +56,7 @@ export async function PATCH(
 
     // Step 1: Fetch current event to get lifecycleState
     const current = await prisma.decisionEvent.findUnique({
-      where: { id: params.id },
+      where: { id },
     })
 
     if (!current) {
@@ -78,6 +80,20 @@ export async function PATCH(
       )
     }
 
+    if (body.action === 'mark_reviewed') {
+      if (lifecycleState !== 'DRAFT') {
+        return NextResponse.json(
+          { error: 'mark_reviewed requires DRAFT state', lifecycleState },
+          { status: 409 }
+        )
+      }
+      const { transitionLifecycle } = await import('@/lib/state-machine')
+      const actor: string = (body.actor as string | undefined) ?? 'demo-user'
+      await transitionLifecycle(id, 'REVIEWED', actor, 'marked as reviewed')
+      const updated = await prisma.decisionEvent.findUniqueOrThrow({ where: { id } })
+      return NextResponse.json(updated)
+    }
+
     // Build the update data from allowed editable fields only
     const updateData: Partial<Record<EditableField, unknown>> = {}
     for (const field of EDITABLE_FIELDS) {
@@ -90,14 +106,14 @@ export async function PATCH(
       // Step 4: DRAFT — apply update directly (fields are provisional from AI extraction)
       // No StateTransition needed for draft edits
       const updated = await prisma.decisionEvent.update({
-        where: { id: params.id },
+        where: { id },
         data: updateData as Parameters<typeof prisma.decisionEvent.update>[0]['data'],
       })
       return NextResponse.json(updated)
     }
 
     // Step 5: REVIEWED — apply update AND create StateTransition rows for each changed field
-    const actor = body.actor ?? 'demo-user'
+    const actor = (body.actor as string | undefined) ?? 'demo-user'
 
     // Determine which fields actually changed
     type ChangedEntry = { field: string; prev: unknown; next: unknown }
@@ -116,9 +132,9 @@ export async function PATCH(
     const stateTransitionCreates = changedFields.map(({ field, prev, next }) =>
       prisma.stateTransition.create({
         data: {
-          entityId: params.id,
+          entityId: id,
           entityType: 'decision_event',
-          decisionEventId: params.id,
+          decisionEventId: id,
           field,
           previousValue: JSON.stringify(prev),
           newValue: JSON.stringify(next),
@@ -134,7 +150,7 @@ export async function PATCH(
 
     const [updated] = await prisma.$transaction([
       prisma.decisionEvent.update({
-        where: { id: params.id },
+        where: { id },
         data: updateData as Parameters<typeof prisma.decisionEvent.update>[0]['data'],
       }),
       ...stateTransitionCreates,

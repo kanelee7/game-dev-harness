@@ -1,0 +1,57 @@
+[
+  {
+    "id": "VOC-HOLD-01",
+    "source_type": "reconstructed_voc",
+    "category": "technical_bug",
+    "complaint_text": "Game crashes every time I open the shop on iOS 17. I've reported this 3 times but no fix yet. It's making it impossible to buy anything for the event.",
+    "operational_context": "App Store review, 1 star. High frustration.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "high",
+    "labeling_notes": "Platform-specific crash report."
+  },
+  {
+    "id": "VOC-HOLD-02",
+    "source_type": "reconstructed_voc",
+    "category": "account_auth",
+    "complaint_text": "I lost access to my account because I deleted Telegram. How can I recover it? I have my receipt for the battle pass.",
+    "operational_context": "Support ticket. Recovery request.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Account recovery request."
+  },
+  {
+    "id": "VOC-HOLD-03",
+    "source_type": "reconstructed_voc",
+    "category": "pvp_balance",
+    "complaint_text": "Assault Rifles are still too good at long range. The 5% nerf wasn't enough. You guys should just increase the damage drop-off distance instead.",
+    "operational_context": "Community feedback thread. Specific critique of recent balance change.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Feedback on existing balance decision."
+  },
+  {
+    "id": "VOC-HOLD-04",
+    "source_type": "reconstructed_voc",
+    "category": "moderation_toxicity",
+    "complaint_text": "There's a group of people griefing new players in Zone A. They just camp the spawn point and kill anyone who joins. It's making new players quit immediately.",
+    "operational_context": "Discord #new-players channel. High risk for retention.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "high",
+    "labeling_notes": "Griefing/Retention risk report."
+  },
+  {
+    "id": "VOC-HOLD-05",
+    "source_type": "reconstructed_voc",
+    "category": "non_actionable",
+    "complaint_text": "When is the next update? I've already finished all the missions and I'm bored.",
+    "operational_context": "Twitter reply. General content demand.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Routine content demand."
+  }
+]

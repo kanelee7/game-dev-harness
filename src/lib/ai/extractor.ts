@@ -2,7 +2,14 @@ import Anthropic from '@anthropic-ai/sdk'
 import { createHash } from 'crypto'
 import type { ParsedTicketContent, ExtractionResult, ExtractionSpan, TriggerType, RationaleConfidence } from '@/lib/types'
 
-const client = new Anthropic()
+let clientInstance: Anthropic | null = null
+
+function getClient(): Anthropic {
+  if (!clientInstance) {
+    clientInstance = new Anthropic()
+  }
+  return clientInstance
+}
 
 export const EXTRACTION_MODEL_VERSION = 'extractor-v1.0'
 
@@ -51,6 +58,7 @@ export function getExtractionPromptHash(content: ParsedTicketContent): string {
 export async function extractDecision(content: ParsedTicketContent): Promise<ExtractionResult> {
   const model = process.env.EXTRACTION_MODEL ?? 'claude-sonnet-4-6'
   const userPrompt = buildExtractionPrompt(content)
+  const client = getClient()
 
   const response = await client.messages.create({
     model,

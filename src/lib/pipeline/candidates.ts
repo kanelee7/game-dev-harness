@@ -75,9 +75,9 @@ export async function runPipeline(artifactId: string): Promise<PipelineResult> {
 
   // Duplicate check (no-op when no embeddings exist in DB)
   if (detection.proposedSummary) {
-    const similar = await findPossibleDuplicates(detection.proposedSummary, 3)
+    const similar = await findPossibleDuplicates(detection.proposedSummary, 3, event.id)
     const possibleDuplicates: PossibleDuplicate[] = similar
-      .filter(r => r.similarity > 0.85 && r.id !== event.id)
+      .filter(r => r.similarity > 0.85)
       .map(r => ({ id: r.id, similarity: r.similarity, proposedSummary: r.proposedSummary ?? '' }))
 
     if (possibleDuplicates.length > 0) {

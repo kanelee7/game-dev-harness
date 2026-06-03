@@ -21,67 +21,45 @@ Rationale for this choice over commits:
 
 Commits become valuable as secondary enrichment (corroborating evidence, change coupling signals) but are not the primary ingestion source in MVP.
 
-## What the MVP Delivers
+## Current Implementation (MVP)
 
-**Ingestion and signal detection:**
-- Jira and Linear connectors (webhook or polling)
-- Artifact normalization into internal format
-- Rule-based pre-filter (domain labels, urgency markers, linked commits)
-- LLM signal classification for filtered artifacts
-- Signal score, detected signal types, model-versioned assessment stored
+The current implementation provides a fully functional demonstration of the provenance lifecycle using a **Mock Ingestion Pipeline**. It allows for the verification of the core architectural claims:
 
-**Candidate pipeline:**
-- Candidate decision events created above surface threshold
-- Proposed summary generated for notification
-- Provisional trigger hint attached
+- **Ingestion and signal detection:**
+  - Mock artifact ingestion (simulating Jira/Linear-like data)
+  - Rule-based pre-filter (domain labels, urgency markers, linked commits)
+  - LLM signal classification (Anthropic-based)
+  - Signal score, detected signal types, model-versioned assessment storage
 
-**Confirmation workflow:**
-- In-tool notification via Jira comment or Linear mention
-- Three-action response: Confirm / Reject / Needs Edit
-- Confirmation triggers deep extraction pass
-- Deep extraction populates: rationale, trigger_type, affected_systems, alternatives_considered, extraction spans
-- Record enters dedicated UI for human review and editing
+- **Candidate pipeline:**
+  - Candidate decision events created above surface threshold
+  - Proposed summary generation
+  - Provisional trigger hint attachment
 
-**Canonization:**
-- Dedicated provenance UI for deep editing
-- Human reviews and corrects extracted fields
-- Explicit rationale_confidence setting required (including unknown)
-- Human clicks "Mark as Reviewed" → "Canonize"
-- Lifecycle and epistemic state transition logged
+- **Confirmation workflow:**
+  - Internal queue-based confirmation interface
+  - Three-action response: Confirm / Reject / Needs Edit
+  - Deep extraction pass (populating rationale, trigger_type, affected_systems, alternatives_considered)
 
-**Decision event model:**
-- Event-centric records (independent of artifact survival)
-- Lifecycle state machine: raw → draft → reviewed → canonical → archived / rejected
-- Epistemic state machine: active → contested → superseded / retracted
-- Full append-only state_transitions log
-- Extraction span references in extraction_metadata JSONB
+- **Canonization & State Management:**
+  - Dedicated UI for human review and editing
+  - Lifecycle state machine: `raw` → `draft` → `reviewed` → `canonical`
+  - Epistemic state machine: `active` → `contested` → `superseded` / `retracted`
+  - Full append-only `state_transitions` log
 
-**Lineage:**
-- Three edge types: precedes, supersedes, responds_to
-- Human-proposed lineage links from dedicated UI
-- AI-suggested lineage links (temporal proximity + semantic similarity) requiring human confirmation
-- Conservative entity resolution: one artifact → one candidate
+- **Retrieval & Evidence:**
+  - Natural language query interface with intent classification
+  - Temporal reconstruction using `state_transitions`
+  - Evidence chain surfaced alongside every answer
 
-**Day-0 experience:**
-- Empty canonical layer is not presented as absence — it is presented as active memory formation
-- Every empty list view shows what will populate it and prompts toward the first record
-- Confirmation queue on day 0 is the primary engagement surface: candidates awaiting review, not a blank screen
-- Provenance gap responses ("no canonical record yet for this system") are surfaced as actionable, not as errors
-- The query interface on day 0 accepts queries and returns gap disclosures — a gap answer is a useful answer
+## Future Roadmap (Production Connectors)
 
-**Retrieval:**
-- Four query modes: lookup, semantic search, lineage traversal, temporal reconstruction
-- Temporal reconstruction using state_transitions (not current-state columns)
-- Natural language query interface with intent classification
-- Evidence chain surfaced alongside every answer
-- Provenance gap disclosure (explicit "no canonical record found" responses)
-- "Show source quote" on extraction span hover
+The following features are designed into the architecture and are planned for studio-wide deployment:
 
-**Artifact versioning:**
-- Immutable artifact records
-- Version chain for evolved source documents
-- Reassessment triggers on meaningful source changes
-- Clear semantics for how reassessment interacts with existing candidates
+- **Production Connectors:** Jira REST API and Linear GraphQL API integrations.
+- **In-Tool Notifications:** Jira comments or Linear mentions to trigger confirmation from within the source system.
+- **Slack Integration:** Optional notification delivery via Slack DMs.
+- **Historical Bulk Import:** Ingesting historical ticket data to seed the canonical layer.
 
 ## Not MVP
 

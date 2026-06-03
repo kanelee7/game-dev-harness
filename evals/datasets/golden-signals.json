@@ -1,0 +1,1284 @@
+[
+  {
+    "id": "POS-01",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Reduce TTK for Assault Rifles",
+      "description": "Players reporting ARs feel too dominant at mid-range.",
+      "status": "Closed",
+      "labels": ["balance", "weapon-tuning"],
+      "assignees": ["combat-lead"],
+      "reporter": "qa-lead",
+      "createdAt": "2024-05-01T10:00:00Z",
+      "updatedAt": "2024-05-02T15:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "combat-lead",
+          "timestamp": "2024-05-01T11:00:00Z",
+          "text": "Telemetry shows ARs are outperforming SMGs even at close range. We considered increasing recoil, but we decided to reduce base damage by 5% instead because it preserves the weapon feel while shifting the TTK back into the intended envelope."
+        },
+        {
+          "commentId": "c2",
+          "author": "designer-1",
+          "timestamp": "2024-05-01T12:00:00Z",
+          "text": "Agreed. Increasing recoil would punish low-skill players too much. Damage reduction is cleaner. Approved."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-02",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Emergency Rollback: Inventory Bug",
+      "description": "P0: Players losing items on zone transition.",
+      "status": "Resolved",
+      "labels": ["incident", "inventory", "critical"],
+      "assignees": ["eng-lead"],
+      "reporter": "cs-manager",
+      "createdAt": "2024-05-03T20:00:00Z",
+      "updatedAt": "2024-05-03T21:30:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "eng-lead",
+          "timestamp": "2024-05-03T20:15:00Z",
+          "text": "Confirmed production issue. We are rolling back the inventory service to v1.2.4 immediately to prevent further data loss. This addresses the P0 while we investigate the root cause in v1.2.5."
+        }
+      ],
+      "linkedIssues": ["INC-882"]
+    }
+  },
+  {
+    "id": "NEG-01",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Clipping issue in Map-04",
+      "description": "Character's foot clips through the floor near the fountain.",
+      "status": "In Progress",
+      "labels": ["art", "bug"],
+      "assignees": ["env-artist"],
+      "reporter": "qa-tester",
+      "createdAt": "2024-05-04T09:00:00Z",
+      "updatedAt": "2024-05-04T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "env-artist",
+          "timestamp": "2024-05-04T09:30:00Z",
+          "text": "Looking into this. Seems like a navmesh alignment issue."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-02",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Weekly Standup Notes - 2024-05-10",
+      "description": "General progress updates from the team.",
+      "status": "Done",
+      "labels": ["admin", "meeting"],
+      "assignees": ["producer"],
+      "reporter": "producer",
+      "createdAt": "2024-05-10T10:00:00Z",
+      "updatedAt": "2024-05-10T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "artist-1",
+          "timestamp": "2024-05-10T10:15:00Z",
+          "text": "Finished the boss model textures."
+        },
+        {
+          "commentId": "c2",
+          "author": "eng-1",
+          "timestamp": "2024-05-10T10:20:00Z",
+          "text": "Fixed the login timeout bug."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-01",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Brainstorming: New Seasonal Theme",
+      "description": "Looking for ideas for Season 4.",
+      "status": "Open",
+      "labels": ["design", "creative"],
+      "assignees": ["design-lead"],
+      "reporter": "creative-dir",
+      "createdAt": "2024-05-05T14:00:00Z",
+      "updatedAt": "2024-05-06T09:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "designer-2",
+          "timestamp": "2024-05-05T15:00:00Z",
+          "text": "What if we did a cyberpunk theme? Or maybe something underwater?"
+        },
+        {
+          "commentId": "c2",
+          "author": "design-lead",
+          "timestamp": "2024-05-06T08:00:00Z",
+          "text": "Both have potential. Let's discuss in the next workshop."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-03",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Increase Gacha Drop Rates for Event",
+      "description": "Community feedback says the current rates are too stingy.",
+      "status": "Done",
+      "labels": ["economy", "live-ops"],
+      "assignees": ["econ-designer"],
+      "reporter": "community-manager",
+      "createdAt": "2024-05-11T12:00:00Z",
+      "updatedAt": "2024-05-11T14:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "econ-designer",
+          "timestamp": "2024-05-11T13:00:00Z",
+          "text": "To improve sentiment, we are increasing the legendary drop rate from 1% to 2% for the duration of the 'Solaris' event. We chose to double the rate instead of extending the event because it creates more immediate engagement."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-04",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Switch to AWS for Matchmaking",
+      "description": "Current provider having high latency in Asia.",
+      "status": "Closed",
+      "labels": ["infra", "devops"],
+      "assignees": ["infra-lead"],
+      "reporter": "eng-dir",
+      "createdAt": "2024-05-12T10:00:00Z",
+      "updatedAt": "2024-05-15T16:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "infra-lead",
+          "timestamp": "2024-05-12T11:00:00Z",
+          "text": "After testing both Azure and AWS, we've decided to migrate matchmaking to AWS GameLift. AWS showed 20ms lower median latency in the Tokyo region compared to our current setup. Approved by architecture committee."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-05",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Nerf 'Dragon Breath' Skill",
+      "description": "Dominated 1v1 meta for two weeks.",
+      "status": "Closed",
+      "labels": ["balance", "pvp"],
+      "assignees": ["combat-designer"],
+      "reporter": "data-analyst",
+      "createdAt": "2024-05-16T08:00:00Z",
+      "updatedAt": "2024-05-17T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "combat-designer",
+          "timestamp": "2024-05-16T14:00:00Z",
+          "text": "We are reducing the burn duration from 5s to 3s and increasing the cooldown by 2s. We rejected a flat damage nerf because we want the skill to still feel powerful but require better timing. This change addresses the over-reliance on burn stacking in high-level play."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-03",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Update README for local setup",
+      "description": "The current instructions are missing the database port info.",
+      "status": "Done",
+      "labels": ["documentation"],
+      "assignees": ["junior-dev"],
+      "reporter": "junior-dev",
+      "createdAt": "2024-05-18T10:00:00Z",
+      "updatedAt": "2024-05-18T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "senior-dev",
+          "timestamp": "2024-05-18T10:45:00Z",
+          "text": "Good catch, LGTM."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-04",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Localization: German strings for UI",
+      "description": "Translate new menu items to German.",
+      "status": "In Progress",
+      "labels": ["loc", "ui"],
+      "assignees": ["loc-specialist"],
+      "reporter": "ui-lead",
+      "createdAt": "2024-05-19T09:00:00Z",
+      "updatedAt": "2024-05-20T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "loc-specialist",
+          "timestamp": "2024-05-20T09:30:00Z",
+          "text": "Sent to agency for translation."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-02",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Potential change to Battle Pass progression",
+      "description": "Some players complaining it takes too long to reach Tier 100.",
+      "status": "Open",
+      "labels": ["progression", "feedback"],
+      "assignees": ["econ-lead"],
+      "reporter": "cm",
+      "createdAt": "2024-05-21T11:00:00Z",
+      "updatedAt": "2024-05-22T08:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "econ-lead",
+          "timestamp": "2024-05-21T16:00:00Z",
+          "text": "We're looking at the data. If the completion rate is below 40%, we might add more weekly XP bonuses. No decision yet."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-06",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Retire legacy leaderboard service",
+      "description": "v1 leaderboard service is costing $2k/mo for minimal traffic.",
+      "status": "Resolved",
+      "labels": ["cleanup", "cost-opt"],
+      "assignees": ["sre"],
+      "reporter": "cto",
+      "createdAt": "2024-05-23T14:00:00Z",
+      "updatedAt": "2024-05-25T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "sre",
+          "timestamp": "2024-05-23T15:00:00Z",
+          "text": "We've decided to shut down the legacy service on June 1st. Traffic has been migrated to the new system since March. This will save significant infra costs without impacting users. Sunset plan approved."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-07",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Fix: Health Regeneration bug in Water",
+      "description": "Players can regen health while drowning.",
+      "status": "Resolved",
+      "labels": ["bug", "critical"],
+      "assignees": ["gameplay-eng"],
+      "reporter": "qa-tester",
+      "createdAt": "2024-05-26T10:00:00Z",
+      "updatedAt": "2024-05-26T14:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "gameplay-eng",
+          "timestamp": "2024-05-26T12:00:00Z",
+          "text": "We've decided to globally disable all passive health regeneration when the 'Drowning' status effect is active. We considered fixing individual regen triggers, but a global override is safer to prevent future exploits."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-05",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "New VFX for Level Up",
+      "description": "Make the level up moment feel more epic.",
+      "status": "In Progress",
+      "labels": ["vfx", "art"],
+      "assignees": ["vfx-artist"],
+      "reporter": "creative-dir",
+      "createdAt": "2024-05-27T11:00:00Z",
+      "updatedAt": "2024-05-28T09:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "vfx-artist",
+          "timestamp": "2024-05-28T08:30:00Z",
+          "text": "Starting on the particle emitters today."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-06",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "UI: Add 'Mute All' button to lobby",
+      "description": "Quality of life feature for players.",
+      "status": "Open",
+      "labels": ["ui", "qol"],
+      "assignees": ["ui-dev"],
+      "reporter": "player-ops",
+      "createdAt": "2024-05-29T10:00:00Z",
+      "updatedAt": "2024-05-29T10:00:00Z",
+      "comments": [],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-03",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Investigation: Why is memory usage spiking on Xbox?",
+      "description": "Reports of crashes after 2 hours of play.",
+      "status": "In Progress",
+      "labels": ["perf", "console"],
+      "assignees": ["core-eng"],
+      "reporter": "qa-lead",
+      "createdAt": "2024-05-30T09:00:00Z",
+      "updatedAt": "2024-05-31T15:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "core-eng",
+          "timestamp": "2024-05-31T11:00:00Z",
+          "text": "Initial profiles show a leak in the texture streaming pool. Still triaging."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-08",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Change: Weekly Reset Time",
+      "description": "Current Tuesday reset conflicts with maintenance.",
+      "status": "Done",
+      "labels": ["ops", "live"],
+      "assignees": ["ops-lead"],
+      "reporter": "producer",
+      "createdAt": "2024-06-01T10:00:00Z",
+      "updatedAt": "2024-06-02T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "ops-lead",
+          "timestamp": "2024-06-01T14:00:00Z",
+          "text": "We've decided to move the weekly reset to Wednesday at 09:00 UTC. This ensures the live team is available to handle any issues immediately after the reset happens. Tuesday was too risky due to patching schedules."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-09",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Incident: Database Connection Exhaustion",
+      "description": "Production API failing under high load.",
+      "status": "Resolved",
+      "labels": ["incident", "backend"],
+      "assignees": ["backend-lead"],
+      "reporter": "on-call",
+      "createdAt": "2024-06-03T20:00:00Z",
+      "updatedAt": "2024-06-04T02:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "backend-lead",
+          "timestamp": "2024-06-03T21:30:00Z",
+          "text": "Increasing max_connections in Postgres from 500 to 1000 and enabling pgBouncer. We chose this over vertical scaling of the DB because the load is concurrent connections, not CPU/Memory bound."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-10",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Design: Remove 'Cursed' mechanic from Season 4",
+      "description": "Playtests show it's too frustrating for casual players.",
+      "status": "Closed",
+      "labels": ["design", "season-4"],
+      "assignees": ["design-dir"],
+      "reporter": "playtest-manager",
+      "createdAt": "2024-06-05T10:00:00Z",
+      "updatedAt": "2024-06-07T16:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "design-dir",
+          "timestamp": "2024-06-06T11:00:00Z",
+          "text": "We've decided to cut the Cursed mechanic entirely for the next launch. We considered simplifying the UI, but the core feedback is that 'negative progression' feels bad regardless of presentation. We'll replace it with 'Blessing Stacks' to pivot the focus to positive buffs."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-07",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Update Store Banner art",
+      "description": "Update the main banner for the summer sale.",
+      "status": "Done",
+      "labels": ["marketing", "art"],
+      "assignees": ["graphic-designer"],
+      "reporter": "marketing-lead",
+      "createdAt": "2024-06-08T09:00:00Z",
+      "updatedAt": "2024-06-09T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "graphic-designer",
+          "timestamp": "2024-06-09T09:30:00Z",
+          "text": "Uploaded to CDN. LGTM."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-08",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Bug: Social panel name overlap",
+      "description": "Long names overlap with the 'Join' button.",
+      "status": "Resolved",
+      "labels": ["ui", "bug"],
+      "assignees": ["ui-artist"],
+      "reporter": "qa-tester",
+      "createdAt": "2024-06-10T10:00:00Z",
+      "updatedAt": "2024-06-11T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "ui-artist",
+          "timestamp": "2024-06-11T10:30:00Z",
+          "text": "Added text-overflow: ellipsis. Fixed."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-04",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Discussion: Should we add a Battle Royale mode?",
+      "description": "High level strategy talk.",
+      "status": "Open",
+      "labels": ["strategy", "product"],
+      "assignees": ["studio-head"],
+      "reporter": "vp-product",
+      "createdAt": "2024-06-12T14:00:00Z",
+      "updatedAt": "2024-06-14T09:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "studio-head",
+          "timestamp": "2024-06-12T15:00:00Z",
+          "text": "The market is saturated, but our core mechanics could work. Let's do a feasibility study."
+        },
+        {
+          "commentId": "c2",
+          "author": "vp-product",
+          "timestamp": "2024-06-14T08:30:00Z",
+          "text": "Agreed. I'll task a small team to prototype for two weeks."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-11",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Decision: Switch to Blue/Green deployments for API",
+      "description": "Reduce downtime during updates.",
+      "status": "Resolved",
+      "labels": ["devops", "infra"],
+      "assignees": ["sre-lead"],
+      "reporter": "cto",
+      "createdAt": "2024-06-15T11:00:00Z",
+      "updatedAt": "2024-06-17T14:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "sre-lead",
+          "timestamp": "2024-06-16T10:00:00Z",
+          "text": "We've decided to implement Blue/Green deployments using AWS Route53 weighted records. This allows us to rollback instantly if health checks fail. The current 'maintenance mode' approach is costing us too much player retention."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-12",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Change: Increase Anti-Cheat sensitivity",
+      "description": "Recent spike in fly-hacking in Zone B.",
+      "status": "Done",
+      "labels": ["security", "live"],
+      "assignees": ["security-eng"],
+      "reporter": "cm",
+      "createdAt": "2024-06-18T09:00:00Z",
+      "updatedAt": "2024-06-19T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "security-eng",
+          "timestamp": "2024-06-18T14:00:00Z",
+          "text": "We've decided to lower the threshold for Z-axis movement speed before triggering an automated kick. We chose a conservative increase to avoid false positives for players with high latency, but it should catch the current batch of fly-hackers."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-13",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Balance: Increase XP for Daily Missions",
+      "description": "Players aren't engaging with dailies enough.",
+      "status": "Closed",
+      "labels": ["economy", "progression"],
+      "assignees": ["econ-designer"],
+      "reporter": "analyst",
+      "createdAt": "2024-06-20T10:00:00Z",
+      "updatedAt": "2024-06-21T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "econ-designer",
+          "timestamp": "2024-06-21T09:00:00Z",
+          "text": "Increasing XP reward from 1000 to 2500 per daily. We considered adding currency rewards instead, but XP is safer for long-term economy stability while still providing a clear progression signal."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-09",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "New Music: Combat Theme v2",
+      "description": "The current combat theme is too repetitive.",
+      "status": "In Progress",
+      "labels": ["audio"],
+      "assignees": ["composer"],
+      "reporter": "audio-dir",
+      "createdAt": "2024-06-22T11:00:00Z",
+      "updatedAt": "2024-06-23T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "composer",
+          "timestamp": "2024-06-23T09:30:00Z",
+          "text": "Finished the percussion tracking. Moving to strings."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-10",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Translation: French Strings missing for settings",
+      "description": "Settings menu has English placeholders in French build.",
+      "status": "Resolved",
+      "labels": ["loc", "bug"],
+      "assignees": ["loc-eng"],
+      "reporter": "qa-fr",
+      "createdAt": "2024-06-24T09:00:00Z",
+      "updatedAt": "2024-06-25T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "loc-eng",
+          "timestamp": "2024-06-25T10:30:00Z",
+          "text": "Fixed the resource path. All good now."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-05",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Idea: Mobile companion app?",
+      "description": "Players want to check their inventory on the go.",
+      "status": "Open",
+      "labels": ["product", "idea"],
+      "assignees": ["pm"],
+      "reporter": "community-manager",
+      "createdAt": "2024-06-26T10:00:00Z",
+      "updatedAt": "2024-06-27T08:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "pm",
+          "timestamp": "2024-06-27T07:30:00Z",
+          "text": "Interesting. Let's see if we can get a dev to look at the API requirements."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-14",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Rollback: Patch v1.4.2",
+      "description": "V1.4.2 causing blue screens on certain GPUs.",
+      "status": "Resolved",
+      "labels": ["incident", "critical", "client"],
+      "assignees": ["build-eng"],
+      "reporter": "on-call",
+      "createdAt": "2024-06-28T16:00:00Z",
+      "updatedAt": "2024-06-28T17:30:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "build-eng",
+          "timestamp": "2024-06-28T16:45:00Z",
+          "text": "Initiating rollback to v1.4.1 globally. We've decided to pull the patch because the crash rate is exceeding 5% on PC. This is an emergency measure to restore stability while we debug the driver conflict."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-15",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Decision: Drop support for macOS 11",
+      "description": "Maintenance cost is too high for <1% of playerbase.",
+      "status": "Closed",
+      "labels": ["strategy", "tech-debt"],
+      "assignees": ["platform-lead"],
+      "reporter": "eng-dir",
+      "createdAt": "2024-06-29T10:00:00Z",
+      "updatedAt": "2024-06-30T15:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "platform-lead",
+          "timestamp": "2024-06-30T11:00:00Z",
+          "text": "Starting with Season 5, we will no longer support macOS 11 (Big Sur). We've decided to focus our engineering resources on Metal 3 features which are only available on later versions. This allows us to improve performance for 99% of our Mac users."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-16",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Balance: Reduce 'Sniper' bullet velocity",
+      "description": "Snipers are too oppressive at 500m+.",
+      "status": "Done",
+      "labels": ["balance", "weapon"],
+      "assignees": ["combat-designer"],
+      "reporter": "qa-tester",
+      "createdAt": "2024-07-01T09:00:00Z",
+      "updatedAt": "2024-07-02T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "combat-designer",
+          "timestamp": "2024-07-02T09:00:00Z",
+          "text": "Reducing muzzle velocity from 1000m/s to 850m/s. This increases the required 'lead' on moving targets at distance. We chose this over a damage nerf because we want the sniper to still feel lethal but require more skill for long-range shots."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-11",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Add 'Developer' badge for staff",
+      "description": "Staff members should be easily identifiable in-game.",
+      "status": "In Progress",
+      "labels": ["ui", "admin"],
+      "assignees": ["ui-dev"],
+      "reporter": "community-lead",
+      "createdAt": "2024-07-03T10:00:00Z",
+      "updatedAt": "2024-07-04T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "ui-dev",
+          "timestamp": "2024-07-04T10:30:00Z",
+          "text": "Adding the icon to the atlas."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-12",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Bug: Character shadow flicker",
+      "description": "Shadows flicker when standing near the fireplace.",
+      "status": "Open",
+      "labels": ["art", "bug"],
+      "assignees": ["graphics-eng"],
+      "reporter": "qa-tester",
+      "createdAt": "2024-07-05T09:00:00Z",
+      "updatedAt": "2024-07-05T09:00:00Z",
+      "comments": [],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-06",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Discussion: Possible nerf to 'Flashbang' range",
+      "description": "Feedback says it's too hard to dodge.",
+      "status": "Open",
+      "labels": ["balance", "feedback"],
+      "assignees": ["combat-designer"],
+      "reporter": "cm",
+      "createdAt": "2024-07-06T11:00:00Z",
+      "updatedAt": "2024-07-07T08:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "combat-designer",
+          "timestamp": "2024-07-07T07:30:00Z",
+          "text": "If we reduce the range, it might make breaching too difficult. Let's look at the win-rate data for the attackers before we commit."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-17",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Fix: Duplicate Item Exploit",
+      "description": "Critical: Players can dup items by unplugging internet.",
+      "status": "Resolved",
+      "labels": ["security", "critical"],
+      "assignees": ["backend-eng"],
+      "reporter": "player-security",
+      "createdAt": "2024-07-08T14:00:00Z",
+      "updatedAt": "2024-07-08T19:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "backend-eng",
+          "timestamp": "2024-07-08T16:00:00Z",
+          "text": "We've decided to implement a server-side lock on inventory during any transaction. If the connection is lost before the lock is released, the transaction is automatically rolled back. This fixes the duplication exploit by making the state atomic."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-18",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Decision: Migrate to Discord for official community",
+      "description": "Legacy forums are hard to moderate.",
+      "status": "Done",
+      "labels": ["community", "ops"],
+      "assignees": ["cm-lead"],
+      "reporter": "marketing-dir",
+      "createdAt": "2024-07-09T10:00:00Z",
+      "updatedAt": "2024-07-10T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "cm-lead",
+          "timestamp": "2024-07-10T10:00:00Z",
+          "text": "We've decided to shut down the legacy web forums on August 1st and move all official discussions to Discord. Discord offers better real-time interaction and automated moderation tools that we desperately need as the community grows."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-19",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Change: Weekly Mission Reward Structure",
+      "description": "Players only log in on Monday to finish missions.",
+      "status": "Closed",
+      "labels": ["economy", "retention"],
+      "assignees": ["econ-designer"],
+      "reporter": "pm",
+      "createdAt": "2024-07-11T09:00:00Z",
+      "updatedAt": "2024-07-12T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "econ-designer",
+          "timestamp": "2024-07-12T09:30:00Z",
+          "text": "We've decided to split the weekly reward into 3 tiers: 3 missions, 6 missions, and 9 missions. This encourages players to log in throughout the week instead of 'burning through' everything on day one. Rationale: improved DAU/MAU ratios."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-13",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Update Credits with new hires",
+      "description": "Add the new art interns to the credits screen.",
+      "status": "Done",
+      "labels": ["admin", "ui"],
+      "assignees": ["ui-dev"],
+      "reporter": "hr-manager",
+      "createdAt": "2024-07-13T10:00:00Z",
+      "updatedAt": "2024-07-14T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "ui-dev",
+          "timestamp": "2024-07-14T10:30:00Z",
+          "text": "Updated the credits.json."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-14",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Art: Fix 'Floating Tree' in Forest",
+      "description": "A pine tree is 2 meters above ground at coordinates (102, -45).",
+      "status": "Resolved",
+      "labels": ["art", "bug"],
+      "assignees": ["env-artist"],
+      "reporter": "qa-tester",
+      "createdAt": "2024-07-15T09:00:00Z",
+      "updatedAt": "2024-07-16T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "env-artist",
+          "timestamp": "2024-07-16T09:30:00Z",
+          "text": "Moved it down. Fixed."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-07",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Potential change to 'Hardcore' mode rules",
+      "description": "Should we allow respawns in Hardcore?",
+      "status": "Open",
+      "labels": ["design", "feedback"],
+      "assignees": ["design-lead"],
+      "reporter": "creative-dir",
+      "createdAt": "2024-07-17T11:00:00Z",
+      "updatedAt": "2024-07-18T08:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "design-lead",
+          "timestamp": "2024-07-18T07:30:00Z",
+          "text": "It goes against the 'Hardcore' spirit, but it might help player retention. We'll run a survey before deciding."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-20",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Decision: Use Photon for New Multiplayer Mode",
+      "description": "Current proprietary netcode too buggy for 8v8.",
+      "status": "Resolved",
+      "labels": ["tech", "network"],
+      "assignees": ["network-lead"],
+      "reporter": "eng-dir",
+      "createdAt": "2024-07-19T10:00:00Z",
+      "updatedAt": "2024-07-21T15:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "network-lead",
+          "timestamp": "2024-07-20T11:00:00Z",
+          "text": "We've decided to use Photon Fusion for the upcoming 8v8 mode. After 2 weeks of prototyping, Photon showed better stability and easier sync-state management compared to our internal solution. This pivots our networking strategy to external middleware for large-scale modes."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-21",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Change: Increase server tick rate to 60Hz",
+      "description": "High level players complaining about 'desync' at 30Hz.",
+      "status": "Done",
+      "labels": ["ops", "network"],
+      "assignees": ["infra-eng"],
+      "reporter": "pro-player-rep",
+      "createdAt": "2024-07-22T09:00:00Z",
+      "updatedAt": "2024-07-23T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "infra-eng",
+          "timestamp": "2024-07-22T14:00:00Z",
+          "text": "We've decided to increase the tick rate for competitive matches from 30Hz to 60Hz. We chose this over a broader infra upgrade because competitive players are most sensitive to tick-rate discrepancies. This will double our server CPU load but is worth the improved competitiveness."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-22",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Emergency Fix: Infinite Gold exploit",
+      "description": "Players can sell and rebuy items for profit.",
+      "status": "Resolved",
+      "labels": ["economy", "critical"],
+      "assignees": ["econ-eng"],
+      "reporter": "data-analyst",
+      "createdAt": "2024-07-24T16:00:00Z",
+      "updatedAt": "2024-07-24T18:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "econ-eng",
+          "timestamp": "2024-07-24T17:00:00Z",
+          "text": "We've decided to immediately reduce all item sell prices to 25% of buy price. This is a temporary fix to stop the inflation while we fix the rounding error in the discount system. Approved for hotfix."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-15",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "New Tooltips for Item Stats",
+      "description": "Tooltips should show 'effective health' calculations.",
+      "status": "In Progress",
+      "labels": ["ui", "qol"],
+      "assignees": ["ui-dev"],
+      "reporter": "pm",
+      "createdAt": "2024-07-25T10:00:00Z",
+      "updatedAt": "2024-07-26T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "ui-dev",
+          "timestamp": "2024-07-26T10:30:00Z",
+          "text": "Implementing the calculation logic."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-16",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Audio: Add ambient birds to forest",
+      "description": "The forest feels too quiet.",
+      "status": "Done",
+      "labels": ["audio"],
+      "assignees": ["sound-designer"],
+      "reporter": "creative-dir",
+      "createdAt": "2024-07-27T09:00:00Z",
+      "updatedAt": "2024-07-28T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "sound-designer",
+          "timestamp": "2024-07-28T09:30:00Z",
+          "text": "Added bird loops and randomized chirps."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-08",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Discussion: Increase party size to 6?",
+      "description": "Players asking to play with more friends.",
+      "status": "Open",
+      "labels": ["social", "feedback"],
+      "assignees": ["design-lead"],
+      "reporter": "cm",
+      "createdAt": "2024-07-29T11:00:00Z",
+      "updatedAt": "2024-07-30T08:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "design-lead",
+          "timestamp": "2024-07-30T07:30:00Z",
+          "text": "It could break the current map balance. We need to do some internal 6v6 tests before we decide anything."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-23",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Decision: Ban all players using 'G-Reflect' tool",
+      "description": "New cheat tool bypasses standard detection.",
+      "status": "Resolved",
+      "labels": ["security", "ops"],
+      "assignees": ["security-lead"],
+      "reporter": "cm",
+      "createdAt": "2024-07-31T14:00:00Z",
+      "updatedAt": "2024-08-01T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "security-lead",
+          "timestamp": "2024-07-31T16:00:00Z",
+          "text": "We've decided to issue a permanent ban to all 420 accounts caught using the G-Reflect exploit in the last 48 hours. We chose zero-tolerance over a temporary suspension because this specific tool was used for rank boosting in competitive."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-24",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Change: Weekly Bonus XP starts on Friday",
+      "description": "Weekend traffic is high but retention on Sunday is low.",
+      "status": "Done",
+      "labels": ["retention", "economy"],
+      "assignees": ["econ-designer"],
+      "reporter": "analyst",
+      "createdAt": "2024-08-02T10:00:00Z",
+      "updatedAt": "2024-08-03T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "econ-designer",
+          "timestamp": "2024-08-02T14:00:00Z",
+          "text": "We've decided to start the 2x XP event on Friday at 12:00 UTC and end it on Monday at 12:00 UTC. This extension addresses the low Sunday retention by giving players an extra day to grind. Rationale: maximize weekend engagement."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "POS-25",
+    "category": "obvious_positive",
+    "expected_should_surface": true,
+    "input": {
+      "title": "Decision: Postpone 'Halloween' event by 1 week",
+      "description": "Current build has critical bugs in the event map.",
+      "status": "Closed",
+      "labels": ["ops", "production"],
+      "assignees": ["producer"],
+      "reporter": "qa-lead",
+      "createdAt": "2024-08-04T09:00:00Z",
+      "updatedAt": "2024-08-05T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "producer",
+          "timestamp": "2024-08-05T09:00:00Z",
+          "text": "We've decided to delay the Halloween event launch until October 24th. We chose this over a buggy launch on the 17th because the 'Ghost Trap' mechanic is currently causing client crashes. Quality over schedule."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-17",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Update UI for 'Clan' list",
+      "description": "Show clan level next to the clan name.",
+      "status": "Done",
+      "labels": ["ui", "social"],
+      "assignees": ["ui-dev"],
+      "reporter": "community-manager",
+      "createdAt": "2024-08-06T10:00:00Z",
+      "updatedAt": "2024-08-07T11:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "ui-dev",
+          "timestamp": "2024-08-07T10:30:00Z",
+          "text": "Clan level added to the list item template."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "NEG-18",
+    "category": "obvious_negative",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Bug: Wrong icon for 'Health Potion'",
+      "description": "Shows the 'Mana Potion' icon in the vendor menu.",
+      "status": "Resolved",
+      "labels": ["ui", "bug"],
+      "assignees": ["ui-artist"],
+      "reporter": "qa-tester",
+      "createdAt": "2024-08-08T09:00:00Z",
+      "updatedAt": "2024-08-09T10:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "ui-artist",
+          "timestamp": "2024-08-09T09:30:00Z",
+          "text": "Fixed the atlas mapping."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-09",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Potential nerf to 'Shadow Step'",
+      "description": "High level play is dominated by Shadow Step + Shotgun.",
+      "status": "Open",
+      "labels": ["balance", "feedback"],
+      "assignees": ["combat-designer"],
+      "reporter": "cm",
+      "createdAt": "2024-08-10T11:00:00Z",
+      "updatedAt": "2024-08-11T08:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "combat-designer",
+          "timestamp": "2024-08-11T07:30:00Z",
+          "text": "If we increase the cast time, it might feel too clunky. Let's see if we can nerf the shotgun range instead first."
+        }
+      ],
+      "linkedIssues": []
+    }
+  },
+  {
+    "id": "BOR-10",
+    "category": "borderline",
+    "expected_should_surface": false,
+    "input": {
+      "title": "Brainstorming: Future of 'Tower Defense' mode",
+      "description": "Usage is dropping. Should we overhaul or retire?",
+      "status": "Open",
+      "labels": ["design", "strategy"],
+      "assignees": ["design-lead"],
+      "reporter": "producer",
+      "createdAt": "2024-08-12T10:00:00Z",
+      "updatedAt": "2024-08-13T09:00:00Z",
+      "comments": [
+        {
+          "commentId": "c1",
+          "author": "design-lead",
+          "timestamp": "2024-08-13T08:30:00Z",
+          "text": "We have some ideas for a co-op variant. No decision made, we need more player data."
+        }
+      ],
+      "linkedIssues": []
+    }
+  }
+]

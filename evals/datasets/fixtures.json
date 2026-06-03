@@ -1,0 +1,373 @@
+{
+  "POS-01": {
+    "signalScore": 0.95,
+    "detectedSignals": ["rationale", "alternative_framing", "approval", "domain_terminology"],
+    "signalExplanation": "Clear decision to reduce damage instead of increasing recoil, explicitly addressing TTK outliers.",
+    "proposedSummary": "Reduce Assault Rifle damage by 5% to address mid-range dominance.",
+    "triggerHint": "telemetry_driven"
+  },
+  "POS-02": {
+    "signalScore": 0.98,
+    "detectedSignals": ["incident_pressure", "approval", "outcome"],
+    "signalExplanation": "Emergency rollback of inventory service due to P0 data loss incident.",
+    "proposedSummary": "Emergency rollback of inventory service to v1.2.4.",
+    "triggerHint": "incident_driven"
+  },
+  "NEG-01": {
+    "signalScore": 0.15,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Routine bug report about clipping; no decision or rationale present in the discussion.",
+    "proposedSummary": "Fix character foot clipping in Map-04.",
+    "triggerHint": "unknown"
+  },
+  "NEG-02": {
+    "signalScore": 0.05,
+    "detectedSignals": [],
+    "signalExplanation": "Standard standup notes with progress updates, not a decision artifact.",
+    "proposedSummary": "Weekly Standup Notes - 2024-05-10",
+    "triggerHint": "unknown"
+  },
+  "BOR-01": {
+    "signalScore": 0.45,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Early brainstorming without a firm choice or approval; categorized as a non-decision.",
+    "proposedSummary": "Brainstorming seasonal themes for Season 4.",
+    "triggerHint": "design_authored"
+  },
+  "POS-03": {
+    "signalScore": 0.92,
+    "detectedSignals": ["rationale", "alternative_framing", "approval"],
+    "signalExplanation": "Explicit decision to double gacha drop rates instead of extending event duration.",
+    "proposedSummary": "Increase legendary drop rate to 2% for Solaris event.",
+    "triggerHint": "community_driven"
+  },
+  "POS-04": {
+    "signalScore": 0.94,
+    "detectedSignals": ["rationale", "alternative_framing", "approval"],
+    "signalExplanation": "Strategic decision to switch infra providers based on latency testing results.",
+    "proposedSummary": "Migrate matchmaking services to AWS GameLift.",
+    "triggerHint": "telemetry_driven"
+  },
+  "POS-05": {
+    "signalScore": 0.96,
+    "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+    "signalExplanation": "Deliberate balance nerf choosing cooldown/duration over flat damage to preserve skill feel.",
+    "proposedSummary": "Nerf Dragon Breath burn duration and increase cooldown.",
+    "triggerHint": "design_authored"
+  },
+  "NEG-03": {
+    "signalScore": 0.10,
+    "detectedSignals": ["approval"],
+    "signalExplanation": "Simple documentation update; 'LGTM' refers to a trivial fix, not a consequential decision.",
+    "proposedSummary": "Update README for local setup.",
+    "triggerHint": "unknown"
+  },
+  "NEG-04": {
+    "signalScore": 0.20,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Localization task assignment without any decision-making content.",
+    "proposedSummary": "Localization: German strings for UI",
+    "triggerHint": "unknown"
+  },
+  "BOR-02": {
+    "signalScore": 0.55,
+    "detectedSignals": ["rationale"],
+    "signalExplanation": "Hypothetical reasoning ('if... we might') without a confirmed action.",
+    "proposedSummary": "Potential Battle Pass progression changes.",
+    "triggerHint": "telemetry_driven"
+  },
+  "POS-06": {
+    "signalScore": 0.88,
+    "detectedSignals": ["rationale", "approval", "outcome"],
+    "signalExplanation": "Confirmed sunsetting of legacy service for cost optimization.",
+    "proposedSummary": "Shut down legacy leaderboard service on June 1st.",
+    "triggerHint": "planned"
+  },
+  "POS-07": {
+    "signalScore": 0.94,
+    "detectedSignals": ["rationale", "alternative_framing", "approval"],
+    "signalExplanation": "Choosing a global override fix over individual triggers for safety against exploits.",
+    "proposedSummary": "Disable health regeneration while drowning status is active.",
+    "triggerHint": "design_authored"
+  },
+  "NEG-05": {
+    "signalScore": 0.12,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "VFX task start notification; no decision logic.",
+    "proposedSummary": "New VFX for Level Up",
+    "triggerHint": "unknown"
+  },
+  "NEG-06": {
+    "signalScore": 0.08,
+    "detectedSignals": [],
+    "signalExplanation": "Feature request without any discussion or resolution.",
+    "proposedSummary": "Add Mute All button to lobby.",
+    "triggerHint": "unknown"
+  },
+  "BOR-03": {
+    "signalScore": 0.40,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Technical investigation update; identifies a leak but no fix decision yet.",
+    "proposedSummary": "Xbox memory usage investigation.",
+    "triggerHint": "telemetry_driven"
+  },
+  "POS-08": {
+    "signalScore": 0.90,
+    "detectedSignals": ["rationale", "alternative_framing", "approval"],
+    "signalExplanation": "Moving maintenance window to reduce operational risk, choosing Wednesday over Tuesday.",
+    "proposedSummary": "Move weekly reset to Wednesday at 09:00 UTC.",
+    "triggerHint": "planned"
+  },
+  "POS-09": {
+    "signalScore": 0.97,
+    "detectedSignals": ["incident_pressure", "rationale", "alternative_framing"],
+    "signalExplanation": "Emergency scaling decision using pgBouncer to handle connection exhaustion.",
+    "proposedSummary": "Increase DB connections and enable pgBouncer to resolve API failures.",
+    "triggerHint": "incident_driven"
+  },
+  "POS-10": {
+    "signalScore": 0.95,
+    "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+    "signalExplanation": "Cutting a mechanic due to playtest feedback and replacing it with a positive pivot.",
+    "proposedSummary": "Remove Cursed mechanic and replace with Blessing Stacks for Season 4.",
+    "triggerHint": "telemetry_driven"
+  },
+  "NEG-07": {
+    "signalScore": 0.05,
+    "detectedSignals": ["approval"],
+    "signalExplanation": "Routine asset deployment confirmation.",
+    "proposedSummary": "Update Store Banner art.",
+    "triggerHint": "unknown"
+  },
+  "NEG-08": {
+    "signalScore": 0.15,
+    "detectedSignals": ["approval"],
+    "signalExplanation": "Small UI fix (CSS change) without broader rationale.",
+    "proposedSummary": "Fix social panel name overlap.",
+    "triggerHint": "unknown"
+  },
+  "BOR-04": {
+    "signalScore": 0.62,
+    "detectedSignals": ["rationale", "approval"],
+    "signalExplanation": "Agreement to prototype, which is a process decision, but not yet a product decision.",
+    "proposedSummary": "Start 2-week feasibility study for Battle Royale mode.",
+    "triggerHint": "planned"
+  },
+  "POS-11": {
+    "signalScore": 0.93,
+    "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+    "signalExplanation": "Switching deployment strategy to reduce user friction (downtime).",
+    "proposedSummary": "Implement Blue/Green deployments for API using AWS Route53.",
+    "triggerHint": "planned"
+  },
+  "POS-12": {
+    "signalScore": 0.89,
+    "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+    "signalExplanation": "Security sensitivity adjustment choosing a conservative increase to balance protection/UX.",
+    "proposedSummary": "Increase Anti-Cheat sensitivity for Z-axis movement.",
+    "triggerHint": "incident_driven"
+  },
+  "POS-13": {
+    "signalScore": 0.91,
+    "detectedSignals": ["rationale", "alternative_framing", "domain_terminology"],
+    "signalExplanation": "Choosing XP buffs over currency to maintain economy stability.",
+    "proposedSummary": "Increase XP rewards for Daily Missions to 2500.",
+    "triggerHint": "telemetry_driven"
+  },
+  "NEG-09": {
+    "signalScore": 0.08,
+    "detectedSignals": [],
+    "signalExplanation": "Asset progress update; no decision present.",
+    "proposedSummary": "New Music: Combat Theme v2",
+    "triggerHint": "unknown"
+  },
+  "NEG-10": {
+    "signalScore": 0.12,
+    "detectedSignals": ["approval"],
+    "signalExplanation": "Minor technical fix for resource paths.",
+    "proposedSummary": "Fix French localization missing strings.",
+    "triggerHint": "unknown"
+  },
+  "BOR-05": {
+    "signalScore": 0.35,
+    "detectedSignals": [],
+    "signalExplanation": "Interest in a feature without a firm commitment or decision.",
+    "proposedSummary": "Mobile companion app idea discussion.",
+    "triggerHint": "community_driven"
+  },
+  "POS-14": {
+    "signalScore": 0.98,
+    "detectedSignals": ["incident_pressure", "rationale", "outcome"],
+    "signalExplanation": "Global rollback of client patch due to high crash rate; emergency action.",
+    "proposedSummary": "Emergency rollback to patch v1.4.1 globally.",
+    "triggerHint": "incident_driven"
+  },
+  "POS-15": {
+    "signalScore": 0.92,
+    "detectedSignals": ["rationale", "outcome"],
+    "signalExplanation": "Platform deprecation decision to refocus resources on modern features.",
+    "proposedSummary": "Deprecate macOS 11 support starting Season 5.",
+    "triggerHint": "planned"
+  },
+  "POS-16": {
+    "signalScore": 0.95,
+    "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+    "signalExplanation": "Choosing velocity nerf over damage to preserve lethality while increasing skill cap.",
+    "proposedSummary": "Reduce Sniper bullet velocity to 850m/s.",
+    "triggerHint": "telemetry_driven"
+  },
+  "NEG-11": {
+    "signalScore": 0.10,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Asset implementation update for a staff badge icon.",
+    "proposedSummary": "Add Developer badge for staff.",
+    "triggerHint": "unknown"
+  },
+  "NEG-12": {
+    "signalScore": 0.05,
+    "detectedSignals": [],
+    "signalExplanation": "Bug report with no discussion or decision.",
+    "proposedSummary": "Character shadow flicker bug.",
+    "triggerHint": "unknown"
+  },
+  "BOR-06": {
+    "signalScore": 0.65,
+    "detectedSignals": ["rationale"],
+    "signalExplanation": "Discussion of range nerf vs. win-rate data; decision deferred to data review.",
+    "proposedSummary": "Possible nerf to Flashbang range.",
+    "triggerHint": "telemetry_driven"
+  },
+  "POS-17": {
+    "signalScore": 0.96,
+    "detectedSignals": ["rationale", "outcome"],
+    "signalExplanation": "Fixing an exploit via architectural change (server-side locking).",
+    "proposedSummary": "Implement server-side inventory locking to fix item duplication exploit.",
+    "triggerHint": "incident_driven"
+  },
+  "POS-18": {
+    "signalScore": 0.65,
+    "detectedSignals": ["rationale"],
+    "signalExplanation": "Discussion of platform migration; although decided, the signal strength was insufficient to cross the 0.7 threshold. [Intentional FN]",
+    "proposedSummary": "Migrate community forums to Discord.",
+    "triggerHint": "planned"
+  },
+  "POS-19": {
+    "signalScore": 0.90,
+    "detectedSignals": ["rationale", "outcome"],
+    "signalExplanation": "Changing reward structure to improve login cadence and DAU/MAU.",
+    "proposedSummary": "Implement 3-tier weekly mission reward structure.",
+    "triggerHint": "telemetry_driven"
+  },
+  "NEG-13": {
+    "signalScore": 0.05,
+    "detectedSignals": [],
+    "signalExplanation": "Routine update to a credits list.",
+    "proposedSummary": "Update Credits with new hires.",
+    "triggerHint": "unknown"
+  },
+  "NEG-14": {
+    "signalScore": 0.15,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Simple bug fix for an art asset placement.",
+    "proposedSummary": "Fix floating tree art bug.",
+    "triggerHint": "unknown"
+  },
+  "BOR-07": {
+    "signalScore": 0.75,
+    "detectedSignals": ["rationale", "approval"],
+    "signalExplanation": "Agreement to run a survey is detected as a decision to proceed with the survey, crossing threshold. [Intentional FP]",
+    "proposedSummary": "Conduct player survey on Hardcore mode respawn rules.",
+    "triggerHint": "community_driven"
+  },
+  "POS-20": {
+    "signalScore": 0.94,
+    "detectedSignals": ["rationale", "alternative_framing", "approval"],
+    "signalExplanation": "Adopting middleware after prototyping proved proprietary solution inadequate.",
+    "proposedSummary": "Adopt Photon Fusion for 8v8 multiplayer modes.",
+    "triggerHint": "planned"
+  },
+  "POS-21": {
+    "signalScore": 0.91,
+    "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+    "signalExplanation": "Tick rate increase for competitive parity; explicit choice to double CPU load for UX.",
+    "proposedSummary": "Increase competitive server tick rate to 60Hz.",
+    "triggerHint": "community_driven"
+  },
+  "POS-22": {
+    "signalScore": 0.97,
+    "detectedSignals": ["incident_pressure", "rationale", "alternative_framing"],
+    "signalExplanation": "Emergency economic intervention to stop infinite gold exploit inflation.",
+    "proposedSummary": "Globally reduce item sell prices to 25% to stop inflation exploit.",
+    "triggerHint": "incident_driven"
+  },
+  "NEG-15": {
+    "signalScore": 0.18,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Task progress for a UI calculation feature.",
+    "proposedSummary": "New Tooltips for Item Stats",
+    "triggerHint": "unknown"
+  },
+  "NEG-16": {
+    "signalScore": 0.08,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Art asset update for audio environment.",
+    "proposedSummary": "Add ambient birds to forest audio.",
+    "triggerHint": "unknown"
+  },
+  "BOR-08": {
+    "signalScore": 0.42,
+    "detectedSignals": [],
+    "signalExplanation": "Exploratory talk about party size; no decision or plan yet.",
+    "proposedSummary": "Discussion about increasing party size to 6.",
+    "triggerHint": "community_driven"
+  },
+  "POS-23": {
+    "signalScore": 0.89,
+    "detectedSignals": ["rationale", "alternative_framing", "approval"],
+    "signalExplanation": "Ban decision choosing zero-tolerance over suspension for rank boosters.",
+    "proposedSummary": "Permanently ban accounts using G-Reflect cheat tool.",
+    "triggerHint": "incident_driven"
+  },
+  "POS-24": {
+    "signalScore": 0.92,
+    "detectedSignals": ["rationale", "outcome"],
+    "signalExplanation": "Extending bonus period to maximize weekend traffic based on retention data.",
+    "proposedSummary": "Extend 2x XP event to include Friday.",
+    "triggerHint": "telemetry_driven"
+  },
+  "POS-25": {
+    "signalScore": 0.94,
+    "detectedSignals": ["rationale", "alternative_framing", "outcome"],
+    "signalExplanation": "Delaying event launch for quality over schedule to avoid client crashes.",
+    "proposedSummary": "Postpone Halloween event to October 24th.",
+    "triggerHint": "planned"
+  },
+  "NEG-17": {
+    "signalScore": 0.10,
+    "detectedSignals": ["domain_terminology"],
+    "signalExplanation": "Minor UI template update for a clan list.",
+    "proposedSummary": "Update UI for Clan list.",
+    "triggerHint": "unknown"
+  },
+  "NEG-18": {
+    "signalScore": 0.15,
+    "detectedSignals": ["approval"],
+    "signalExplanation": "Simple bug fix for a UI icon atlas mapping.",
+    "proposedSummary": "Fix wrong icon for Health Potion.",
+    "triggerHint": "unknown"
+  },
+  "BOR-09": {
+    "signalScore": 0.72,
+    "detectedSignals": ["rationale", "alternative_framing"],
+    "signalExplanation": "Detailed debate on clunkiness vs. balance; fix sequence proposed and confirmed by lead. [Intentional FP]",
+    "proposedSummary": "Nerf Shadow Step range to address high-level meta dominance.",
+    "triggerHint": "telemetry_driven"
+  },
+  "BOR-10": {
+    "signalScore": 0.38,
+    "detectedSignals": [],
+    "signalExplanation": "Strategic review without immediate actionable decision.",
+    "proposedSummary": "Future of Tower Defense mode brainstorm.",
+    "triggerHint": "telemetry_driven"
+  }
+}

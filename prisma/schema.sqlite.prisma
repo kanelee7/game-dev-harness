@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./test.db"
+}
+
+model Artifact {
+  id                 String    @id @default(cuid())
+  sourceType         String
+  sourceId           String
+  sourceUrl          String?
+  artifactVersion    Int       @default(1)
+  previousArtifactId String?
+  previousArtifact   Artifact? @relation("ArtifactVersions", fields: [previousArtifactId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  nextVersions       Artifact[] @relation("ArtifactVersions")
+  rawPayload         String    // SQLite uses String for Json
+  parsedContent      String    // SQLite uses String for Json
+  artifactType       String    @default("ticket")
+  connectorVersion   String    @default("1.0.0")
+  sourceCreatedAt    DateTime?
+  sourceModifiedAt   DateTime?
+  ingestedAt         DateTime  @default(now())
+
+  primaryDecisions  DecisionEvent[]   @relation("PrimaryArtifact")
+}
+
+model DecisionEvent {
+  id                     String               @id @default(cuid())
+  lifecycleState         String               @default("RAW")
+  epistemicState         String?
+  eventAt                DateTime?
+  eventAtConfidence      String?
+  eventAtSource          String?
+  firstEvidenceAt        DateTime?
+  primaryArtifactId      String?
+  primaryArtifact        Artifact?            @relation("PrimaryArtifact", fields: [primaryArtifactId], references: [id])
+  confidenceScore        Float?
+  proposedSummary        String?
+  triggerHint            String?
+  triggerType            String?
+  rationale              String?
+  rationaleConfidence    String?
+  affectedSystems        String?
+  alternativesConsidered String?
+  extractionMetadata     String?
+  extractionModelVersion String?
+  manuallyProposed       Boolean              @default(false)
+  confirmedBy            String?
+  confirmedAt            DateTime?
+  canonizedBy            String?
+  canonizedAt            DateTime?
+  supersededById         String?
+  supersededBy           DecisionEvent?       @relation("Supersession", fields: [supersededById], references: [id])
+  supersedes             DecisionEvent[]      @relation("Supersession")
+  supersededAt           DateTime?
+  embeddingUpdatedAt     DateTime?
+  createdAt              DateTime             @default(now())
+}

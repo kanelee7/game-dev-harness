@@ -67,7 +67,7 @@ export interface QueryIntent {
   classifierConfidence: number
 }
 
-export interface PossibleDuplicate {
+export type PossibleDuplicate = {
   id: string
   similarity: number
   proposedSummary: string

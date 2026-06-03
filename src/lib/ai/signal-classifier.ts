@@ -1,58 +1,36 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { createHash } from 'crypto'
 import type { ParsedTicketContent, SignalDetectionResult } from '@/lib/types'
+import { getLatestPromoted, getPromptVersion } from './prompt-registry'
 
 export const MODEL_VERSION = 'signal-detector-v1.0'
 
-const SYSTEM_PROMPT =
-  'You are a decision signal detector for game development provenance systems. Analyze ticket discussions and determine if a consequential decision was made. Respond with valid JSON only.'
-
-function buildUserPrompt(content: ParsedTicketContent): string {
-  return `Analyze this game development ticket discussion for decision signals.
-
-Title: ${content.title}
-Status: ${content.status}
-Labels: ${content.labels.join(', ') || 'none'}
-
-Comments:
-${content.comments.map(c => `[${c.commentId} by ${c.author}]: ${c.text}`).join('\n\n')}
-
-Score for these signal types:
-- rationale: reasoning language ("because", "in order to", "we chose X")
-- alternative_framing: comparative choice ("instead of", "considered X but chose Y")
-- approval: affirmative closure ("LGTM", "approved", "going with this")
-- outcome: consequence framing ("this should fix", "expected impact")
-- incident_pressure: emergency context ("hotfix", "P0", "production issue", "rollback")
-- change_coupling: references to state changes (commit SHAs, parameter values)
-- domain_terminology: game terms (balance, TTK, damage, economy, drop rate)
-
-Respond with this exact JSON:
-{
-  "signal_score": 0.0,
-  "detected_signals": [],
-  "signal_explanation": "1-2 sentences",
-  "proposed_summary": "1-2 sentences describing what the decision appears to be about",
-  "trigger_hint": "incident_driven|telemetry_driven|design_authored|community_driven|unknown"
-}`
+export function getPromptHash(content: ParsedTicketContent, versionId?: string): string {
+  const version = versionId ? getPromptVersion(versionId) : getLatestPromoted()
+  const promptText = version.userPromptTemplate(content)
+  return createHash('sha256').update(promptText).digest('hex').slice(0, 16)
 }
 
-export function getPromptHash(content: ParsedTicketContent): string {
-  const promptText = buildUserPrompt(content)
-  return createHash('sha256').update(promptText).digest('hex').slice(0, 16)
+export function getTemplateHash(versionId?: string): string {
+  const version = versionId ? getPromptVersion(versionId) : getLatestPromoted()
+  const template = version.systemPrompt + 'Score for these signal types: rationale, alternative_framing, approval, outcome, incident_pressure, change_coupling, domain_terminology.'
+  return createHash('sha256').update(template).digest('hex').slice(0, 16)
 }
 
 export async function classifySignals(
   content: ParsedTicketContent,
+  versionId?: string,
 ): Promise<{ result: SignalDetectionResult; modelUsed: string }> {
   const model = process.env.SIGNAL_DETECTION_MODEL ?? 'claude-sonnet-4-6'
   const client = new Anthropic()
 
-  const userPrompt = buildUserPrompt(content)
+  const version = versionId ? getPromptVersion(versionId) : getLatestPromoted()
+  const userPrompt = version.userPromptTemplate(content)
 
   const message = await client.messages.create({
     model,
     max_tokens: 1024,
-    system: SYSTEM_PROMPT,
+    system: version.systemPrompt,
     messages: [{ role: 'user', content: userPrompt }],
   })
 

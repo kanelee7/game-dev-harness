@@ -1,0 +1,167 @@
+[
+  {
+    "id": "VOC-MAIN-01",
+    "source_type": "reconstructed_voc",
+    "category": "technical_bug",
+    "complaint_text": "Is the Telegram bot down for anyone else? I keep getting 'Service Unavailable' when I try to link my account for the rewards. I tried restarting my phone but it didn't help.",
+    "operational_context": "Discord #tech-support, reported by 12 users within 10 minutes. Follows recent infrastructure maintenance.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Routine technical bug report. No decision or developer rationale present."
+  },
+  {
+    "id": "VOC-MAIN-02",
+    "source_type": "reconstructed_voc",
+    "category": "account_auth",
+    "complaint_text": "I've been trying to verify my email for 3 days now and the code never arrives in my inbox or spam. I can't even play the game without this verification. This is ridiculous.",
+    "operational_context": "Email support ticket, escalated to community manager. User is frustrated but provides no technical details.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Standard account access issue."
+  },
+  {
+    "id": "VOC-MAIN-03",
+    "source_type": "reconstructed_voc",
+    "category": "missing_items",
+    "complaint_text": "I completed the AZZY Level 4 mission but I didn't get the 'Veteran' badge or the 500 bonus gems. My inventory still shows the same amount as before the mission. Help!",
+    "operational_context": "Discord #bug-reports. Similar to known issues with mission completion triggers.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Reward distribution failure report."
+  },
+  {
+    "id": "VOC-MAIN-04",
+    "source_type": "reconstructed_voc",
+    "category": "event_confusion",
+    "complaint_text": "The new Solaris event guide says we need to collect 10 shards, but my quest log says 15. Which one is it? I've been grinding for hours and I'm still confused about what to do next.",
+    "operational_context": "Community forum thread. Multiple users confused by contradictory documentation/UI strings.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Documentation discrepancy/UX confusion."
+  },
+  {
+    "id": "VOC-MAIN-05",
+    "source_type": "reconstructed_voc",
+    "category": "pvp_balance",
+    "complaint_text": "The Sniper is way too OP in this patch. You can't even cross the map without getting headshotted from someone you can't even see. NERF IT NOW or I'm quitting. It's ruining the game.",
+    "operational_context": "General chat, highly emotional. Part of a larger trend of 'sniper meta' complaints.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Emotional balance complaint without specific proposed fix or dev response."
+  },
+  {
+    "id": "VOC-MAIN-06",
+    "source_type": "reconstructed_voc",
+    "category": "moderation_toxicity",
+    "complaint_text": "User 'X-Destroyer-X' is constantly spamming slurs in the global chat. I've reported them 5 times but they are still there. Does the moderation team even exist?",
+    "operational_context": "Report via in-game tool and followed up on Discord. Persistent toxicity issue.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "high",
+    "labeling_notes": "Moderation failure report. High risk but not a product decision artifact."
+  },
+  {
+    "id": "VOC-MAIN-07",
+    "source_type": "reconstructed_voc",
+    "category": "vague_complaint",
+    "complaint_text": "The game feels laggy today. Everything is just slow and clunky. Fix your servers pls.",
+    "operational_context": "General channel chatter. No region or technical specs provided.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Non-actionable performance complaint."
+  },
+  {
+    "id": "VOC-MAIN-08",
+    "source_type": "reconstructed_voc",
+    "category": "non_actionable",
+    "complaint_text": "Lol this game is dead. Why am I even playing this. See you tomorrow guys.",
+    "operational_context": "General chat. Sarcastic/ironic community banter.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Routine community chatter."
+  },
+  {
+    "id": "VOC-MAIN-09",
+    "source_type": "reconstructed_voc",
+    "category": "technical_bug",
+    "complaint_text": "AZZY feed feature isn't working on Android. When I click the feed button, the app just crashes. I've cleared the cache and reinstalled but nothing works.",
+    "operational_context": "Play Store review, 1 star. Specific to a feature and platform.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "high",
+    "labeling_notes": "High-impact feature crash report."
+  },
+  {
+    "id": "VOC-MAIN-10",
+    "source_type": "reconstructed_voc",
+    "category": "economic_issue",
+    "complaint_text": "The resource trading site is a scam. I sent my items and never got the tokens. They don't even have a support button. Why do you guys allow these links in chat?",
+    "operational_context": "Discord #security. Users falling for 3rd party phishing/scam sites.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "high",
+    "labeling_notes": "External security threat report."
+  },
+  {
+    "id": "VOC-MAIN-11",
+    "source_type": "reconstructed_voc",
+    "category": "account_auth",
+    "complaint_text": "I can't link my Telegram. The bot sends the code but the game says 'Invalid Code'. I've tried 5 different codes now. Help me link it before the event ends!",
+    "operational_context": "Direct message to CM. Urgent request related to event deadline.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Auth/Linking flow failure."
+  },
+  {
+    "id": "VOC-MAIN-12",
+    "source_type": "reconstructed_voc",
+    "category": "technical_bug",
+    "complaint_text": "My rank isn't updating. I've won 10 matches in a row but I'm still stuck at Silver 1. My friends who play with me are already Gold. Is the ranking system broken?",
+    "operational_context": "Reddit post with 50+ upvotes. Potential logic bug in ranking service.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "System logic bug report."
+  },
+  {
+    "id": "VOC-MAIN-13",
+    "source_type": "reconstructed_voc",
+    "category": "pvp_balance",
+    "complaint_text": "Why did you buff the Dragon Breath? It was already strong and now it's just broken. I'm getting burned for half my health before I can even react. Buff the Frost Shield or something to counter it.",
+    "operational_context": "Discord #balance-discussion. Constructive but still just feedback.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "medium",
+    "labeling_notes": "Counter-suggestion to recent balance change."
+  },
+  {
+    "id": "VOC-MAIN-14",
+    "source_type": "reconstructed_voc",
+    "category": "missing_items",
+    "complaint_text": "I bought the Starter Pack but it didn't give me the premium currency. The receipt is in my email but the game says 'Purchase Failed' when I try to restore it.",
+    "operational_context": "Payment support queue. High financial risk.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "high",
+    "labeling_notes": "Payment fulfillment issue."
+  },
+  {
+    "id": "VOC-MAIN-15",
+    "source_type": "reconstructed_voc",
+    "category": "event_confusion",
+    "complaint_text": "Where is the NPC for the quest? I've looked all over the city and he's not where the marker says he is. Is this a bug or am I just blind?",
+    "operational_context": "Global chat. Routine UX/Nav confusion.",
+    "expected_should_surface": false,
+    "expected_primary_signal": "none",
+    "expected_risk_level": "low",
+    "labeling_notes": "Routine navigation confusion."
+  }
+]
